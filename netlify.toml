@@ -1,0 +1,17 @@
+# Caribe Beach Bar — Cardápio Online
+# Site estático em arquivo único: sem build, publica a raiz do repositório.
+[build]
+  publish = "."
+  command = ""
+
+# Cache longo para as fotos dos itens; o HTML sempre revalida,
+# para preço novo aparecer na hora para o cliente.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
