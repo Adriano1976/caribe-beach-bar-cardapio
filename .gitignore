@@ -1,0 +1,34 @@
+# Segredos e credenciais — nunca compartilhar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+*secret*
+*token*
+.netlify/
+.netlifyrc
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependências e builds locais
+node_modules/
+dist/
+build/
+.cache/
+*.log
+
+# Arquivos locais de trabalho
+*.tmp
+*.bak
