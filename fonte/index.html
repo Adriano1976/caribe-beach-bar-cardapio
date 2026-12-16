@@ -1,0 +1,2936 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<title>Caribe Beach Bar — Cardápio</title>
+<meta name="description" content="Cardápio do Caribe Beach Bar, na orla da Aruana, Aracaju — Sergipe. Sucos, almoço, petiscos, drinks e bebidas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0b6e7a; --sea-deep:#063f4a; --turq:#12a5b4; --palm:#177245; --palm-bright:#22a05a;
+  --sun:#ffc93c; --coral:#ff6b4a; --sand:#fff3d9; --bg:#fffaf0; --card:#ffffff; --ink:#17323a;
+  --muted:#5b737a; --line:#e8ddc4; --chip:#ffffff; --price:#0b6e7a; --shadow:0 10px 30px rgba(6,63,74,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#07272f;--card:#0b3540;--ink:#f2fbf8;--muted:#a9c8c4;--line:#17505d;--chip:#0b3540;--sand:#0d404d;--price:#ffd35c;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;color:#fff;overflow:hidden;background:var(--sea-deep)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,63,74,.18) 0%,rgba(6,63,74,.05) 38%,rgba(6,63,74,.88) 100%)}
+.hero-in{padding:26px 0 34px;min-height:min(72svh,560px);display:flex;flex-direction:column;justify-content:flex-end}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;background:var(--sun);color:#5a3b00;font-weight:800;font-size:.82rem;padding:7px 13px;border-radius:999px;margin-bottom:14px}
+.badge svg{width:15px;height:15px}
+h1{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(2.7rem,10vw,5.2rem);line-height:.95;margin:0;text-shadow:0 3px 24px rgba(0,0,0,.35)}
+h1 .accent{color:var(--sun)}
+.hero p.loc{margin:12px 0 4px;font-size:clamp(1rem,3.6vw,1.25rem);font-weight:700}
+.hero p.sub{margin:0;color:#dff6f2;font-size:1rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:999px;min-height:48px;transition:transform .15s ease,filter .15s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:#22b45e;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.btn-ig{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.65);backdrop-filter:blur(6px)}
+.wave{display:block;width:100%;height:34px;margin-bottom:-1px}
+
+/* TOOLBAR */
+.toolbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 0 12px}
+.search{position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search input{width:100%;min-height:52px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 48px 12px 46px;font-size:1rem;outline:none}
+.search input:focus{border-color:var(--turq)}
+.search input::placeholder{color:var(--muted)}
+.clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:var(--sand);color:var(--ink);font-size:1.05rem;display:none;align-items:center;justify-content:center}
+.clear.show{display:flex}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:800;font-size:.9rem;transition:all .15s ease}
+.chip:hover{border-color:var(--turq)}
+.chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip .n{opacity:.65;font-weight:700;font-size:.8em;margin-left:4px}
+.result-count{margin:12px 2px 0;color:var(--muted);font-weight:700;font-size:.92rem;display:none}
+.result-count.show{display:block}
+
+/* SECTIONS */
+main{padding:8px 0 30px}
+section.menu{margin-top:38px;scroll-margin-top:170px}
+.sec-head{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);min-height:150px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(120deg,var(--sea),var(--palm))}
+.sec-head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sec-head::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,63,74,.88) 0%,rgba(6,63,74,.55) 55%,rgba(6,63,74,.08) 100%)}
+.sec-head .txt{position:relative;z-index:1;padding:20px 22px}
+.sec-head h2{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1;margin:0}
+.sec-head p{margin:6px 0 0;color:#ffe9a8;font-weight:800}
+.sec-head .tag{display:inline-block;background:var(--coral);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+
+.group{margin-top:22px}
+.group>h3{font-family:"Baloo 2",system-ui,sans-serif;font-size:1.25rem;margin:0 2px 4px;color:var(--palm)}
+@media (prefers-color-scheme:dark){.group>h3{color:#7fe0a8}}
+.group .gnote{margin:0 2px 10px;color:var(--muted);font-weight:700;font-size:.92rem}
+.items{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.item{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:15px 18px;width:100%;background:transparent;border:0;color:inherit;text-align:left;cursor:pointer;transition:background .15s ease}
+.item + .item{border-top:1px dashed var(--line)}
+.item:hover{background:var(--sand)}
+.item:focus-visible{outline:3px solid var(--turq);outline-offset:-3px}
+.item.has-photo{align-items:center;padding:12px 16px 12px 12px}
+.item .thumb{flex:none;width:76px;height:76px;border-radius:16px;object-fit:cover;background:var(--sand);box-shadow:0 4px 14px rgba(6,63,74,.16)}
+.item .info{display:block;min-width:0;flex:1}
+.item .name{display:block;font-weight:800;font-size:1.02rem;line-height:1.3}
+.item .desc{display:block;color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.45}
+.item .chev{flex:none;align-self:center;color:var(--muted);font-size:1.35rem;font-weight:800;line-height:1;margin-left:-6px}
+.price{flex:none;text-align:right;font-weight:800;color:var(--price);white-space:nowrap;font-size:1.02rem;padding-top:1px}
+.price small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.price .alt{display:block;margin-top:2px}
+mark{background:var(--sun);color:#5a3b00;border-radius:3px;padding:0 1px}
+
+.note{display:flex;gap:11px;align-items:flex-start;background:var(--sand);border:1.5px dashed #e3b94e;border-radius:16px;padding:14px 16px;margin-top:18px;font-weight:700}
+.note svg{width:22px;height:22px;flex:none;color:#c98a00;margin-top:1px}
+@media (prefers-color-scheme:dark){.note{border-color:#8a6a1d}.note svg{color:var(--sun)}}
+
+.empty{display:none;text-align:center;padding:56px 20px}
+.empty.show{display:block}
+.empty .big{font-family:"Baloo 2",system-ui,sans-serif;font-size:1.6rem;margin:0 0 6px}
+.empty p{color:var(--muted);margin:0 0 18px}
+.empty button{background:var(--sea);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800}
+
+/* FOOTER */
+footer{background:var(--sea-deep);color:#e6f7f3;margin-top:54px}
+footer .wrap{padding:38px 0 calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .fname{font-family:"Baloo 2",system-ui,sans-serif;font-size:1.9rem;line-height:1.05;margin:0}
+footer .fname span{color:var(--sun)}
+footer p{color:#bfe3dc;margin:10px 0 0;line-height:1.55}
+footer .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+footer .verse{margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-style:italic;color:#ffe9a8;font-size:1.05rem}
+footer .credit{font-size:.85rem;color:#8fbdb4;margin-top:14px}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;display:inline-flex;align-items:center;gap:9px;background:#22b45e;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px;box-shadow:0 12px 28px rgba(0,0,0,.3);min-height:52px}
+.fab svg{width:22px;height:22px}
+.fab:hover{filter:brightness(1.06)}
+
+/* DETALHE DO ITEM (tela cheia sobre o cardápio) */
+body.detail-open{overflow:hidden}
+.detail{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.detail[hidden]{display:none}
+.detail-wrap{width:min(820px,100% - 32px);margin-inline:auto}
+.detail-top{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 0}
+.detail-back{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;font-size:1rem;min-height:48px;transition:border-color .15s ease,background .15s ease}
+.detail-back:hover{border-color:var(--turq);background:var(--sand)}
+.detail-back:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+.detail-in{flex:1 0 auto;padding:22px 0 30px}
+@keyframes detailIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.detail.open .detail-in{animation:detailIn .22s ease-out}
+.detail-img{width:100%;aspect-ratio:4/3;max-height:58svh;object-fit:cover;border-radius:24px;background:var(--sand);box-shadow:var(--shadow)}
+.detail-img-fallback{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;max-height:58svh;border-radius:24px;background:var(--sand);color:var(--sea);font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,6vw,2.6rem);text-align:center;padding:24px;box-shadow:var(--shadow)}
+.detail-img[hidden],.detail-img-fallback[hidden]{display:none}
+.detail-meta{display:inline-block;margin:20px 0 0;background:var(--sand);color:var(--sea);font-weight:800;font-size:.85rem;padding:6px 13px;border-radius:999px}
+@media (prefers-color-scheme:dark){.detail-meta{color:#7fe0a8}.detail-img-fallback{color:#7fe0a8}}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-top:12px}
+.detail-head h2{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(1.9rem,7vw,3rem);line-height:1.05;margin:0;min-width:0}
+.detail-price{flex:none;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.1;color:var(--price);white-space:nowrap;padding-top:4px}
+.detail-desc{color:var(--muted);font-size:1.08rem;line-height:1.6;margin:14px 0 0;max-width:38rem}
+/* PEDIDO NO DETALHE: variante, gin, quantidade, observação */
+.order-box{margin-top:26px;max-width:640px}
+.order-label{display:block;font-weight:800;font-size:1.02rem;margin:0 0 10px}
+.order-label .optional{color:var(--muted);font-weight:700}
+.order-group[hidden],.gin-row[hidden]{display:none}
+.variant-options{display:grid;gap:10px}
+.variant-option{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px 18px;cursor:pointer;min-height:58px;font-size:1.05rem;transition:border-color .15s ease,background .15s ease}
+.variant-option:hover{border-color:var(--turq)}
+.variant-option:has(input:checked){border-color:var(--sea);background:var(--sand)}
+.variant-option:focus-within{outline:3px solid var(--turq);outline-offset:2px}
+.variant-option input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border:2.5px solid var(--muted);border-radius:50%;margin:0;display:grid;place-content:center;cursor:pointer;background:var(--card)}
+.variant-option input::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--sea);transform:scale(0);transition:transform .12s ease}
+.variant-option input:checked{border-color:var(--sea)}
+.variant-option input:checked::before{transform:scale(1)}
+.variant-option .vlabel{font-weight:800;flex:1}
+.variant-option .vprice{font-weight:800;color:var(--price);white-space:nowrap}
+.gin-row{margin-top:14px}
+.gin-toggle{display:flex;align-items:center;gap:12px;background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:15px 18px;cursor:pointer;min-height:58px;font-size:1.05rem;transition:border-color .15s ease,background .15s ease}
+.gin-toggle:hover{border-color:var(--palm-bright)}
+.gin-toggle:has(input:checked){border-style:solid;border-color:var(--palm);background:var(--sand)}
+.gin-toggle:focus-within{outline:3px solid var(--turq);outline-offset:2px}
+.gin-toggle input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;border:2.5px solid var(--muted);border-radius:7px;margin:0;display:grid;place-content:center;cursor:pointer;background:var(--card)}
+.gin-toggle input::before{content:"✓";color:#fff;font-weight:800;font-size:.9rem;line-height:1;opacity:0}
+.gin-toggle input:checked{background:var(--palm);border-color:var(--palm)}
+.gin-toggle input:checked::before{opacity:1}
+.gin-label{font-weight:800;flex:1}
+.gin-price{font-weight:800;color:var(--palm);white-space:nowrap}
+.gin-row.is-disabled{opacity:.55}
+.gin-toggle:has(input:disabled){cursor:not-allowed}
+.gin-hint{margin:8px 2px 0;color:var(--muted);font-weight:700;font-size:.9rem}
+@media (prefers-color-scheme:dark){
+  .variant-option:has(input:checked){border-color:var(--turq)}
+  .variant-option input:checked{border-color:var(--turq)}
+  .variant-option input::before{background:var(--turq)}
+  .gin-toggle:has(input:checked){border-color:var(--palm-bright)}
+  .gin-price{color:#7fe0a8}
+}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.qty-row .order-label{margin:0}
+.qty-ctrl{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px}
+.qty-ctrl button{width:44px;height:44px;border:0;border-radius:50%;background:var(--sand);color:var(--ink);font-size:1.4rem;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+.qty-ctrl button:hover:not(:disabled){background:var(--sun);color:#5a3b00}
+.qty-ctrl button:disabled{opacity:.35;cursor:not-allowed}
+.qty-ctrl button:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+.qty-ctrl output{min-width:2.2ch;text-align:center;font-weight:800;font-size:1.15rem}
+.obs-row{margin-top:24px}
+.obs-row textarea{width:100%;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;font-size:1rem;line-height:1.45;resize:vertical;min-height:58px;outline:none}
+.obs-row textarea:focus{border-color:var(--turq)}
+.obs-row textarea::placeholder{color:var(--muted)}
+.detail-orderbar{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.order-btn{display:flex;align-items:center;justify-content:center;gap:10px;max-width:640px;margin-inline:auto;background:#159947;color:#fff;text-decoration:none;font-weight:800;font-size:1.13rem;min-height:58px;border-radius:999px;padding:14px 22px;box-shadow:0 10px 24px rgba(21,153,71,.35);transition:filter .15s ease}
+.order-btn:hover{filter:brightness(1.06)}
+.order-btn:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.order-btn svg{width:24px;height:24px;flex:none}
+/* SACOLINHA (pedido com vários itens) */
+.fab{border:0}
+.fab[hidden]{display:none}
+.order-btn{width:100%;border:0;cursor:pointer}
+.cart-top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cart-clear{background:transparent;border:0;color:#c73e1d;font-weight:800;padding:10px 6px;min-height:48px}
+.cart-clear[hidden]{display:none}
+.cart-clear:hover{text-decoration:underline}
+.cart-title{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.05;margin:0 0 18px}
+.cart-empty{color:var(--muted);font-size:1.08rem;font-weight:700;line-height:1.55;margin:0;max-width:32rem}
+.cart-lines{display:grid;gap:12px;max-width:640px}
+.cart-line{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.cart-line .thumb{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--sand)}
+.cart-line .thumb-fallback{flex:none;width:64px;height:64px;border-radius:14px;background:var(--sand);color:var(--sea);display:flex;align-items:center;justify-content:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:1.5rem}
+.cart-line-info{flex:1;min-width:0}
+.cart-line-name{margin:0;font-weight:800;font-size:1.05rem;line-height:1.3}
+.cart-line-meta{margin:3px 0 0;color:var(--muted);font-weight:700;font-size:.92rem}
+.cart-line-obs{margin:3px 0 0;color:var(--muted);font-size:.92rem;font-style:italic}
+.cart-line-actions{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.qty-ctrl.small{padding:3px}
+.qty-ctrl.small button{width:38px;height:38px;font-size:1.25rem}
+.qty-ctrl.small output{font-size:1.05rem}
+.cart-remove{background:transparent;border:0;color:#c73e1d;font-weight:800;padding:8px 4px;min-height:40px}
+.cart-remove:hover{text-decoration:underline}
+.cart-line-sub{flex:none;font-weight:800;color:var(--price);white-space:nowrap;padding-top:2px}
+.cart-summary{max-width:640px;margin-top:22px}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:1.5rem;padding:16px 2px 2px;border-top:2px dashed var(--line)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:var(--ink);color:var(--bg);font-weight:800;font-size:.95rem;line-height:1.35;padding:12px 18px;border-radius:999px;box-shadow:0 12px 28px rgba(0,0,0,.3);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{animation:toastIn .25s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-color-scheme:dark){.cart-clear,.cart-remove{color:#ffa488}.cart-line .thumb-fallback{color:#7fe0a8}}
+@media (prefers-reduced-motion:reduce){.toast.show{animation:none}}
+@media (min-width:560px){.variant-options{grid-template-columns:1fr 1fr}}
+
+@media (min-width:760px){
+  .item .thumb{width:92px;height:92px;border-radius:18px}
+  .items{display:grid;grid-template-columns:1fr 1fr}
+  .item + .item{border-top:0}
+  .item{border-bottom:1px dashed var(--line)}
+  .item:nth-child(odd){border-right:1px dashed var(--line)}
+  .sec-head{min-height:190px}
+  section.menu{scroll-margin-top:150px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chip,.item,.detail-back,.variant-option,.gin-toggle,.order-btn{transition:none}.variant-option input::before{transition:none}.detail.open .detail-in{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="bg" src="assets/hero-mesa-coqueiros.webp" alt="Mesa posta na área externa do Caribe Beach Bar, com moqueca e acompanhamentos, coqueiros e o mar ao fundo">
+  <div class="wrap hero-in">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Orla da Aruana · Aracaju/SE</span>
+    <h1>Caribe<br><span class="accent">Beach Bar</span></h1>
+    <p class="loc">Pé na areia, sabor de praia</p>
+    <p class="sub">Sucos, moquecas, petiscos, drinks gelados e aquele almoço para dividir — confira o cardápio completo com preços.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" data-whatsapp-link href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>Pedir no WhatsApp</a>
+      <a class="btn btn-ig" href="https://www.instagram.com/caribeachbar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>@caribeachbar</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34c180-26 360-26 540-6s360 26 540 8 270-18 360-8v32H0z" fill="var(--bg)"/></svg>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="Buscar no cardápio… ex.: camarão, moqueca, caipirinha" aria-label="Buscar no cardápio" autocomplete="off">
+      <button class="clear" id="clearQ" aria-label="Limpar busca">✕</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="Categorias do cardápio"></nav>
+    <p class="result-count" id="resultCount" role="status"></p>
+  </div>
+</div>
+
+<main class="wrap" id="menu"></main>
+
+<div class="wrap empty" id="empty">
+  <p class="big">Nada por aqui…</p>
+  <p>Não encontramos esse item no cardápio. Tente outro nome ou veja tudo de novo.</p>
+  <button id="resetAll" type="button">Ver cardápio completo</button>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="fname">Caribe <span>Beach Bar</span></p>
+    <p>Orla da Aruana — Aracaju, Sergipe.<br>Quiosque à beira-mar, durante o dia.</p>
+    <div class="links">
+      <a class="btn btn-wa" data-whatsapp-link href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>WhatsApp</a>
+      <a class="btn btn-ig" href="https://www.instagram.com/caribeachbar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>@caribeachbar</a>
+    </div>
+    <p class="verse">“Tudo posso naquele que me fortalece.”</p>
+    <p class="credit">Preços conforme o cardápio da casa. Fotos meramente ilustrativas.</p>
+  </div>
+</footer>
+
+<button type="button" class="fab" id="cartFab" hidden aria-label="Ver pedido">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 12.5a1.5 1.5 0 0 1-1.5 1.5H8.1a1.5 1.5 0 0 1-1.5-1.5L5.5 8Z"/><path d="M8.5 10.5v-3a3.5 3.5 0 0 1 7 0v3"/></svg>
+  <span id="cartFabLabel">Ver pedido</span>
+</button>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailName" hidden>
+  <div class="detail-top">
+    <div class="detail-wrap">
+      <button type="button" class="detail-back" id="detailBack" aria-label="Voltar ao cardápio"><span aria-hidden="true">←</span> Voltar</button>
+    </div>
+  </div>
+  <div class="detail-wrap detail-in">
+    <img class="detail-img" id="detailImg" alt="" hidden>
+    <div class="detail-img-fallback" id="detailFallback" hidden></div>
+    <span class="detail-meta" id="detailMeta"></span>
+    <div class="detail-head">
+      <h2 id="detailName"></h2>
+      <div class="detail-price" id="detailPrice"></div>
+    </div>
+    <p class="detail-desc" id="detailDesc"></p>
+    <div class="order-box">
+      <div class="order-group" id="variantGroup" hidden>
+        <p class="order-label" id="variantLabel">Escolha uma opção</p>
+        <div class="variant-options" id="detailVariants" role="radiogroup" aria-labelledby="variantLabel"></div>
+      </div>
+      <div class="gin-row" id="ginRow" hidden>
+        <label class="gin-toggle">
+          <input type="checkbox" id="ginCheck" aria-label="Com gin, acréscimo de R$ 5,00">
+          <span class="gin-label">Com gin</span>
+          <span class="gin-price" id="ginPrice">+ R$ 5,00</span>
+        </label>
+        <p class="gin-hint" id="ginHint" hidden>Disponível na opção com álcool.</p>
+      </div>
+      <div class="qty-row">
+        <span class="order-label" id="qtyLabel">Quantidade</span>
+        <div class="qty-ctrl" role="group" aria-labelledby="qtyLabel">
+          <button type="button" id="qtyMinus" aria-label="Diminuir quantidade" disabled>−</button>
+          <output id="qtyValue" aria-live="polite" aria-label="Quantidade selecionada">1</output>
+          <button type="button" id="qtyPlus" aria-label="Aumentar quantidade">+</button>
+        </div>
+      </div>
+      <div class="obs-row">
+        <label class="order-label" for="orderObs">Observação <span class="optional">(opcional)</span></label>
+        <textarea id="orderObs" rows="2" maxlength="200" placeholder="Alguma observação? Ex.: sem cebola, mesa 12"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="detail-orderbar">
+    <div class="detail-wrap">
+      <button type="button" class="order-btn" id="addBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1.1 12.5a1.5 1.5 0 0 1-1.5 1.5H8.1a1.5 1.5 0 0 1-1.5-1.5L5.5 8Z"/><path d="M8.5 10.5v-3a3.5 3.5 0 0 1 7 0v3"/></svg>
+        <span>Adicionar ao pedido · <span id="orderTotal">R$ 0,00</span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="detail" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="detail-top">
+    <div class="detail-wrap cart-top-row">
+      <button type="button" class="detail-back" id="cartBack" aria-label="Continuar escolhendo no cardápio"><span aria-hidden="true">←</span> Continuar escolhendo</button>
+      <button type="button" class="cart-clear" id="cartClear">Limpar pedido</button>
+    </div>
+  </div>
+  <div class="detail-wrap detail-in">
+    <h2 class="cart-title" id="cartTitle">Seu pedido</h2>
+    <p class="cart-empty" id="cartEmpty" hidden>Sua sacolinha está vazia. Volte ao cardápio, toque em um item e adicione ao pedido.</p>
+    <div class="cart-lines" id="cartLines"></div>
+    <div class="cart-summary" id="cartSummary">
+      <div class="cart-total-row"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+      <div class="obs-row">
+        <label class="order-label" for="cartObs">Observação geral <span class="optional">(opcional)</span></label>
+        <textarea id="cartObs" rows="2" maxlength="200" placeholder="Ex.: mesa 12, entregar na areia…"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="detail-orderbar" id="cartOrderbar">
+    <div class="detail-wrap">
+      <a class="order-btn" id="cartOrderBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        <span>Pedir no WhatsApp · <span id="cartOrderTotal">R$ 0,00</span></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Caribe Beach Bar — Cardápio
+   Arquitetura em camadas (MVC), num único arquivo:
+     MODEL      — dados e regras de negócio (classes, sem tocar no DOM)
+     VIEW       — recebe dados e devolve HTML / aplica estado na tela
+     CONTROLLER — listeners e delegação de eventos ligando Model e View
+   ===================================================================== */
+
+/* ============================ MODEL ============================ */
+
+/* Configuração única da casa: trocar o WhatsApp ou o acréscimo do gin
+   é editar só aqui — hero, rodapé e sacolinha leem da mesma constante. */
+const CONFIG = Object.freeze({
+  whatsappUrl: "https://wa.me/+5579998497510",
+  ginExtraCents: 500,
+  maxQuantity: 99
+});
+
+/* Dinheiro sempre em centavos (inteiro); formatação num lugar só. */
+class Money {
+  static format(cents) {
+    const parts = (cents / 100).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return "R$ " + parts.join(",");
+  }
+}
+
+/* Opção de um item (ex.: Copo/Jarra, Com álcool/Sem álcool).
+   allowsGin é propriedade do dado — nenhuma regra depende do rótulo. */
+class Variant {
+  constructor({ label, priceCents, allowsGin = false }) {
+    this.label = label;
+    this.priceCents = priceCents;
+    this.allowsGin = allowsGin;
+  }
+}
+
+/* Item do cardápio: id estável, foto dentro do item, preço em centavos.
+   Renomear o item não quebra foto nem clique (ambos usam o id). */
+class MenuItem {
+  constructor(data, context) {
+    this.id = data.id;
+    this.name = data.name;
+    this.description = data.description || "";
+    this.photo = data.photo || null;
+    this.priceCents = data.priceCents;
+    this.variants = (data.variants || []).map(v => new Variant(v));
+    this.orderPrefix = data.orderPrefix !== undefined ? data.orderPrefix : context.orderPrefix;
+    this.categoryTitle = context.categoryTitle;
+    this.groupName = context.groupName;
+  }
+  get hasVariants() { return this.variants.length > 0; }
+  get offersGin() { return this.variants.some(v => v.allowsGin); }
+  get orderName() { return this.orderPrefix + this.name; }
+  get metaLabel() {
+    return this.groupName && this.groupName !== this.categoryTitle
+      ? this.categoryTitle + " · " + this.groupName
+      : this.categoryTitle;
+  }
+  unitPriceCents(variant, withGin) {
+    const base = variant ? variant.priceCents : this.priceCents;
+    return base + (withGin ? CONFIG.ginExtraCents : 0);
+  }
+  matches(normalizedQuery) {
+    if (!normalizedQuery) return true;
+    const haystack = Text.normalize(
+      this.name + " " + this.description + " " + this.groupName + " " + this.categoryTitle);
+    return haystack.includes(normalizedQuery);
+  }
+}
+
+class MenuGroup {
+  constructor(data, categoryTitle) {
+    this.name = data.name || "";
+    this.note = data.note || "";
+    this.banner = data.banner || null;
+    this.items = data.items.map(item => new MenuItem(item, {
+      categoryTitle, groupName: this.name, orderPrefix: data.orderPrefix || ""
+    }));
+  }
+}
+
+class Category {
+  constructor(data) {
+    this.id = data.id;
+    this.label = data.label;
+    this.title = data.title;
+    this.tag = data.tag;
+    this.sub = data.sub;
+    this.img = data.img;
+    this.alt = data.alt;
+    this.note = data.note || "";
+    this.groups = data.groups.map(g => new MenuGroup(g, this.title));
+  }
+  get itemCount() { return this.groups.reduce((n, g) => n + g.items.length, 0); }
+}
+
+/* Catálogo: fonte única dos itens, busca por id e filtro da tela. */
+class MenuCatalog {
+  constructor(categories) {
+    this.categories = categories;
+    this.itemsById = new Map();
+    for (const category of categories)
+      for (const group of category.groups)
+        for (const item of group.items) this.itemsById.set(item.id, item);
+  }
+  get totalItems() { return this.categories.reduce((n, c) => n + c.itemCount, 0); }
+  findItem(id) { return this.itemsById.get(id) || null; }
+  /* Devolve só categorias/grupos com itens visíveis para categoria+busca. */
+  filter(categoryId, rawQuery) {
+    const query = Text.normalize((rawQuery || "").trim());
+    const visible = [];
+    let visibleTotal = 0;
+    for (const category of this.categories) {
+      if (categoryId !== "todos" && categoryId !== category.id) continue;
+      const groups = [];
+      for (const group of category.groups) {
+        const items = group.items.filter(item => item.matches(query));
+        if (items.length) { groups.push({ group, items }); visibleTotal += items.length; }
+      }
+      if (groups.length) visible.push({ category, groups });
+    }
+    return { visible, visibleTotal, query };
+  }
+}
+
+/* Linha da sacolinha: encapsula subtotal e a chave de mesclagem. */
+class CartLine {
+  constructor({ id, item, variant, withGin, observation, quantity }) {
+    this.id = id;
+    this.itemId = item.id;
+    this.name = item.orderName;
+    this.variantLabel = variant ? variant.label : "";
+    this.withGin = withGin;
+    this.observation = observation;
+    this.unitCents = item.unitPriceCents(variant, withGin);
+    this.quantity = quantity;
+    this.photo = item.photo;
+  }
+  get key() {
+    return [this.itemId, this.variantLabel, this.withGin ? "gin" : "", this.observation].join("|");
+  }
+  get subtotalCents() { return this.unitCents * this.quantity; }
+  get extrasLabel() {
+    const extras = [];
+    if (this.variantLabel) extras.push(this.variantLabel);
+    if (this.withGin) extras.push("com gin");
+    return extras;
+  }
+}
+
+/* Sacolinha: adicionar (mesclando iguais), quantidade, remover, total. */
+class Cart {
+  constructor() { this.lines = []; this.nextLineId = 1; }
+  get count() { return this.lines.reduce((n, l) => n + l.quantity, 0); }
+  get totalCents() { return this.lines.reduce((n, l) => n + l.subtotalCents, 0); }
+  get isEmpty() { return this.lines.length === 0; }
+  add(selection) {
+    const candidate = new CartLine({ id: this.nextLineId, ...selection });
+    const existing = this.lines.find(l => l.key === candidate.key);
+    if (existing) {
+      existing.quantity = Math.min(CONFIG.maxQuantity, existing.quantity + candidate.quantity);
+      return existing;
+    }
+    this.nextLineId++;
+    this.lines.push(candidate);
+    return candidate;
+  }
+  findLine(id) { return this.lines.find(l => l.id === id) || null; }
+  changeQuantity(id, delta) {
+    const line = this.findLine(id);
+    if (!line) return;
+    line.quantity = Math.min(CONFIG.maxQuantity, line.quantity + delta);
+    if (line.quantity <= 0) this.remove(id);
+  }
+  remove(id) { this.lines = this.lines.filter(l => l.id !== id); }
+  clear() { this.lines = []; }
+}
+
+/* Mensagem do WhatsApp: formatação isolada, recebe a sacolinha pronta. */
+class WhatsAppMessage {
+  static format(cart, generalObservation) {
+    const lines = cart.lines.map(line => {
+      const extras = line.extrasLabel;
+      let text = line.quantity + "x " + line.name
+        + (extras.length ? " (" + extras.join(", ") + ")" : "")
+        + " — " + Money.format(line.subtotalCents);
+      if (line.observation) text += "\nObs: " + line.observation;
+      return text;
+    });
+    let message = "Olá! Quero pedir pelo cardápio online:\n"
+      + lines.join("\n") + "\nTotal: " + Money.format(cart.totalCents);
+    const general = Text.cleanObservation(generalObservation);
+    if (general) message += "\nObs: " + general;
+    return message;
+  }
+  static orderUrl(cart, generalObservation) {
+    return CONFIG.whatsappUrl + "?text="
+      + encodeURIComponent(WhatsAppMessage.format(cart, generalObservation));
+  }
+}
+
+/* Seleção em andamento na tela de detalhe (variante, gin, quantidade). */
+class OrderSelection {
+  constructor(item) {
+    this.item = item;
+    this.variantIndex = 0;
+    this.quantity = 1;
+    this.withGin = false;
+  }
+  get variant() { return this.item.hasVariants ? this.item.variants[this.variantIndex] : null; }
+  get ginAllowed() { return !!(this.variant && this.variant.allowsGin); }
+  selectVariant(index) {
+    this.variantIndex = index;
+    if (!this.ginAllowed) this.withGin = false;
+  }
+  setGin(on) { this.withGin = on && this.ginAllowed; }
+  changeQuantity(delta) {
+    this.quantity = Math.max(1, Math.min(CONFIG.maxQuantity, this.quantity + delta));
+  }
+  get unitCents() { return this.item.unitPriceCents(this.variant, this.withGin); }
+  get totalCents() { return this.unitCents * this.quantity; }
+}
+
+class Text {
+  static normalize(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  static cleanObservation(s) { return (s || "").replace(/\s+/g, " ").trim(); }
+}
+
+/* Dados transcritos do cardápio da casa. Preços em centavos; a foto,
+   as variantes e o prefixo do pedido moram dentro de cada item/grupo. */
+const MENU_DATA = [
+ {
+  "id": "sucos",
+  "label": "Sucos",
+  "title": "Sucos",
+  "tag": "Feitos na hora",
+  "sub": "Copo ou jarra, para refrescar o dia de praia",
+  "img": "assets/suco-maracuja.jpg",
+  "alt": "Copo de suco de maracujá gelado com vista para o mar",
+  "note": "",
+  "groups": [
+   {
+    "name": "Sucos de polpa",
+    "note": "",
+    "orderPrefix": "Suco de ",
+    "items": [
+     {
+      "id": "sucos-sucos-de-polpa-acerola",
+      "name": "Acerola",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-acerola.webp",
+       "alt": "Copo de suco de acerola vermelho-rosado gelado, com acerolas vermelhas ao lado e a praia ao fundo",
+       "pos": "50% 60%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 700,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1500,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "sucos-sucos-de-polpa-goiaba",
+      "name": "Goiaba",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-goiaba.webp",
+       "alt": "Copo de suco de goiaba rosa-claro gelado, com goiaba cortada mostrando a polpa rosa e a praia ao fundo",
+       "pos": "50% 58%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 700,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1500,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "sucos-sucos-de-polpa-umbu",
+      "name": "Umbu",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-umbu.webp",
+       "alt": "Copo de suco de umbu amarelo-esverdeado gelado, com umbus verdes e amarelados ao lado e a praia ao fundo",
+       "pos": "50% 58%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 700,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1500,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "sucos-sucos-de-polpa-morango",
+      "name": "Morango",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-morango.webp",
+       "alt": "Copo de suco de morango vermelho gelado, com morangos frescos ao lado e a praia ao fundo",
+       "pos": "50% 60%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 800,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1800,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "sucos-sucos-de-polpa-mangaba",
+      "name": "Mangaba",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-mangaba.webp",
+       "alt": "Copo de suco de mangaba amarelo-claro cremoso gelado, com mangabas amarelas ao lado e a praia ao fundo",
+       "pos": "50% 60%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 800,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1800,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "sucos-sucos-de-polpa-cacau",
+      "name": "Cacau",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-cacau.webp",
+       "alt": "Copo de suco de cacau branco-cremoso gelado, com cacau cortado mostrando a polpa branca e a praia ao fundo",
+       "pos": "50% 62%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 800,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1800,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "sucos-sucos-de-polpa-abacaxi",
+      "name": "Abacaxi",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-abacaxi.webp",
+       "alt": "Copo de suco de abacaxi amarelo gelado, com fatia de abacaxi no copo e a praia ao fundo",
+       "pos": "50% 58%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 700,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1500,
+        "allowsGin": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Sucos de fruta",
+    "note": "",
+    "orderPrefix": "Suco de ",
+    "items": [
+     {
+      "id": "sucos-sucos-de-fruta-limao",
+      "name": "Limão",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-limao.webp",
+       "alt": "Copo de suco de limão claro esverdeado gelado, com limões verdes e limão cortado ao lado e a praia ao fundo",
+       "pos": "50% 60%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 800,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1800,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "sucos-sucos-de-fruta-laranja",
+      "name": "Laranja",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-laranja.webp",
+       "alt": "Copo de suco de laranja bem laranja gelado, com laranjas e laranja cortada ao lado e a praia ao fundo",
+       "pos": "50% 58%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 800,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 1800,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "sucos-sucos-de-fruta-maracuja",
+      "name": "Maracujá",
+      "description": "",
+      "photo": {
+       "src": "assets/suco-maracuja-fruta.webp",
+       "alt": "Copo de suco de maracujá amarelo gelado, com maracujás amarelos e maracujá cortado mostrando as sementes e a praia ao fundo",
+       "pos": "50% 60%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Copo",
+        "priceCents": 1000,
+        "allowsGin": false
+       },
+       {
+        "label": "Jarra",
+        "priceCents": 2000,
+        "allowsGin": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "almoco",
+  "label": "Almoço",
+  "title": "Almoço",
+  "tag": "Para dividir",
+  "sub": "Servem de 2 a 3 pessoas",
+  "img": "assets/moqueca.jpg",
+  "alt": "Moqueca de peixe borbulhando na panela de barro, com arroz e farofa ao lado",
+  "note": "Os almoços servem de duas a três pessoas — perfeitos para dividir com a família à beira-mar.",
+  "groups": [
+   {
+    "name": "",
+    "note": "",
+    "orderPrefix": "",
+    "items": [
+     {
+      "id": "almoco-moqueca-de-peixe",
+      "name": "Moqueca de Peixe",
+      "description": "Opções de peixe: robalo, vermelha ou pescada branca. Acompanha arroz, pirão e vinagrete.",
+      "photo": {
+       "src": "assets/moqueca-peixe.webp",
+       "alt": "Moqueca de peixe na panela de barro, com postas de peixe, pimentões, tomate, cebola e coentro no caldo alaranjado, servida em bandeja preta com arroz, pirão e vinagrete em tigelas pretas sobre alface",
+       "pos": "50% 50%"
+      },
+      "priceCents": 14000,
+      "variants": []
+     },
+     {
+      "id": "almoco-moqueca-de-peixe-com-camarao",
+      "name": "Moqueca de Peixe com Camarão",
+      "description": "Acompanha arroz, pirão e vinagrete.",
+      "photo": {
+       "src": "assets/moqueca-peixe-camarao.webp",
+       "alt": "Panela de moqueca de peixe com camarão borbulhando, com coentro e pimentão, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 16000,
+      "variants": []
+     },
+     {
+      "id": "almoco-moqueca-de-camarao-400g",
+      "name": "Moqueca de Camarão (400g)",
+      "description": "Acompanha arroz, pirão e vinagrete.",
+      "photo": {
+       "src": "assets/moqueca-camarao.webp",
+       "alt": "Moqueca de camarão na panela de barro, servida com arroz, pirão, vinagrete e farofa",
+       "pos": "65% 38%"
+      },
+      "priceCents": 14000,
+      "variants": []
+     },
+     {
+      "id": "almoco-moqueca-de-mariscada",
+      "name": "Moqueca de Mariscada",
+      "description": "Acompanha arroz, pirão e vinagrete.",
+      "photo": {
+       "src": "assets/moqueca-mariscada.webp",
+       "alt": "Moqueca de mariscada na panela de barro, com camarão, mexilhão e lula no caldo alaranjado, arroz, pirão e vinagrete ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 15000,
+      "variants": []
+     },
+     {
+      "id": "almoco-bobo-de-camarao",
+      "name": "Bobó de Camarão",
+      "description": "Acompanha arroz, salada e batata frita.",
+      "photo": {
+       "src": "assets/bobo-camarao.webp",
+       "alt": "Bobó de camarão em tigela de barro, creme amarelo de mandioca com camarões por cima, arroz, salada e batata frita ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 13000,
+      "variants": []
+     },
+     {
+      "id": "almoco-fricasse-de-camarao",
+      "name": "Fricassê de Camarão",
+      "description": "Acompanha arroz e salada.",
+      "photo": {
+       "src": "assets/fricasse-camarao.webp",
+       "alt": "Fricassê de camarão gratinado com queijo dourado e batata palha, com arroz e salada ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 15000,
+      "variants": []
+     },
+     {
+      "id": "almoco-fricasse-de-frango",
+      "name": "Fricassê de Frango",
+      "description": "Acompanha arroz, salada e batata frita.",
+      "photo": {
+       "src": "assets/fricasse-frango.webp",
+       "alt": "Fricassê de frango gratinado com milho e batata palha por cima, com arroz, salada e batata frita ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "40% 62%"
+      },
+      "priceCents": 13000,
+      "variants": []
+     },
+     {
+      "id": "almoco-strogonoff-de-carne",
+      "name": "Strogonoff de Carne",
+      "description": "Acompanha arroz, salada e batata frita.",
+      "photo": {
+       "src": "assets/strogonoff-carne.webp",
+       "alt": "Strogonoff de carne com cubos escuros em molho cremoso rosado e cogumelos, com arroz, salada, batata frita e batata palha ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "38% 60%"
+      },
+      "priceCents": 13000,
+      "variants": []
+     },
+     {
+      "id": "almoco-strogonoff-de-frango",
+      "name": "Strogonoff de Frango",
+      "description": "Acompanha arroz, salada e batata frita.",
+      "photo": {
+       "src": "assets/strogonoff-frango.webp",
+       "alt": "Strogonoff de frango com cubos claros em molho cremoso e cogumelos, com arroz, salada e batata frita ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 12000,
+      "variants": []
+     },
+     {
+      "id": "almoco-carne-do-sol",
+      "name": "Carne do Sol",
+      "description": "Acompanha arroz, feijão tropeiro e batata.",
+      "photo": {
+       "src": "assets/carne-do-sol.webp",
+       "alt": "Carne do sol com alface, feijão tropeiro, farofa e vinagrete",
+       "pos": "58% 38%"
+      },
+      "priceCents": 13000,
+      "variants": []
+     },
+     {
+      "id": "almoco-parmegiana-de-carne",
+      "name": "Parmegiana de Carne",
+      "description": "Acompanha arroz, batata frita e salada.",
+      "photo": {
+       "src": "assets/parmegiana-carne.webp",
+       "alt": "Bife de carne empanado à parmegiana com molho de tomate e queijo gratinado, com arroz, batata frita e salada ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 62%"
+      },
+      "priceCents": 13000,
+      "variants": []
+     },
+     {
+      "id": "almoco-parmegiana-de-frango",
+      "name": "Parmegiana de Frango",
+      "description": "Acompanha arroz, salada e batata.",
+      "photo": {
+       "src": "assets/parmegiana-frango.webp",
+       "alt": "Filé de frango empanado à parmegiana com molho de tomate e queijo gratinado, com arroz, salada e batata frita ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 58%"
+      },
+      "priceCents": 12000,
+      "variants": []
+     },
+     {
+      "id": "almoco-feijoada",
+      "name": "Feijoada",
+      "description": "Acompanha arroz, farofa e vinagrete.",
+      "photo": {
+       "src": "assets/feijoada.webp",
+       "alt": "Feijoada na panela de barro, servida com arroz, farofa e vinagrete",
+       "pos": "62% 36%"
+      },
+      "priceCents": 8000,
+      "variants": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "petiscos",
+  "label": "Petiscos",
+  "title": "Petiscos",
+  "tag": "Para beliscar",
+  "sub": "Do caranguejo ao peixe frito em posta",
+  "img": "assets/camarao.webp",
+  "alt": "Porção de camarão ao alho e óleo servida na frigideira",
+  "note": "",
+  "groups": [
+   {
+    "name": "",
+    "note": "",
+    "orderPrefix": "",
+    "items": [
+     {
+      "id": "petiscos-batata-frita-m",
+      "name": "Batata Frita M",
+      "description": "",
+      "photo": {
+       "src": "assets/batata-frita-m.webp",
+       "alt": "Porção média de batata frita dourada e crocante em prato rústico, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-batata-frita-g",
+      "name": "Batata Frita G",
+      "description": "",
+      "photo": {
+       "src": "assets/batata-frita-g.webp",
+       "alt": "Porção grande de batata frita dourada e crocante transbordando em bandeja rústica de madeira, com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 4500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-macaxeira-frita",
+      "name": "Macaxeira Frita",
+      "description": "",
+      "photo": {
+       "src": "assets/macaxeira-frita.webp",
+       "alt": "Pedaços grossos de macaxeira frita dourada, crocantes por fora e macios por dentro, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-anel-de-cebola-12-un",
+      "name": "Anel de Cebola 12 un.",
+      "description": "",
+      "photo": {
+       "src": "assets/anel-cebola.webp",
+       "alt": "Anéis de cebola empanados dourados e crocantes com potinho de molho, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-empanado-de-frango-12-un",
+      "name": "Empanado de Frango 12 un.",
+      "description": "",
+      "photo": {
+       "src": "assets/empanado-frango.webp",
+       "alt": "Empanados de frango dourados e crocantes com potinho de molho, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-mini-salgado-coxinha-e-quibe-12-un",
+      "name": "Mini Salgado Coxinha e Quibe 12 un.",
+      "description": "",
+      "photo": {
+       "src": "assets/mini-salgado-coxinha-quibe.webp",
+       "alt": "Mini coxinhas douradas e mini quibes escuros misturados no prato, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-mini-salgado-de-camarao",
+      "name": "Mini Salgado de Camarão",
+      "description": "",
+      "photo": {
+       "src": "assets/mini-salgado-camarao.webp",
+       "alt": "Mini salgados de camarão empanados dourados, um partido ao meio mostrando o recheio, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-carne-do-sol-com-fritas",
+      "name": "Carne do Sol com Fritas",
+      "description": "",
+      "photo": {
+       "src": "assets/carne-sol-fritas.webp",
+       "alt": "Carne do sol em tiras com cebola acebolada, servida com batata frita dourada, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 9000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-calabresa-com-fritas",
+      "name": "Calabresa com Fritas",
+      "description": "",
+      "photo": {
+       "src": "assets/calabresa-fritas.webp",
+       "alt": "Calabresa fatiada acebolada servida com batata frita dourada, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 5000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-frango-a-passarinho",
+      "name": "Frango a Passarinho",
+      "description": "Acompanha farofa e vinagrete.",
+      "photo": {
+       "src": "assets/frango-passarinho.webp",
+       "alt": "Frango a passarinho frito sobre alface, com vinagrete em potinho de barro",
+       "pos": "50% 32%"
+      },
+      "priceCents": 4000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-coxinha-de-frango",
+      "name": "Coxinha de Frango",
+      "description": "Acompanha farofa e vinagrete.",
+      "photo": {
+       "src": "assets/coxinha-asa-frango.webp",
+       "alt": "Coxinhas da asa de frango fritas e douradas, com farofa e vinagrete em potinhos de barro, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 4000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-paleta",
+      "name": "Paleta",
+      "description": "Acompanha farofa e vinagrete.",
+      "photo": {
+       "src": "assets/paleta-suina.webp",
+       "alt": "Paleta suína assada em pedaços dourados e suculentos, com farofa e vinagrete em potinhos de barro, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 4000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-isca-de-frango-400g",
+      "name": "Isca de Frango 400g",
+      "description": "",
+      "photo": {
+       "src": "assets/isca-frango.webp",
+       "alt": "Iscas de frango empanadas douradas e crocantes, com limão e potinho de molho, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 6500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-isca-de-peixe-400g",
+      "name": "Isca de Peixe 400g",
+      "description": "",
+      "photo": {
+       "src": "assets/isca-peixe.webp",
+       "alt": "Iscas de peixe empanadas douradas e crocantes, com fatias de limão e molho tártaro, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 8000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-costelinha-de-porco-500g",
+      "name": "Costelinha de Porco 500g",
+      "description": "Acompanha farofa e vinagrete.",
+      "photo": {
+       "src": "assets/costelinha-porco.webp",
+       "alt": "Costelinhas de porco douradas e crocantes empilhadas no prato, com vinagrete, farofa e limão, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 58%"
+      },
+      "priceCents": 4500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-codorna-2-un",
+      "name": "Codorna 2 un.",
+      "description": "Acompanha farofa e vinagrete.",
+      "photo": {
+       "src": "assets/codorna.webp",
+       "alt": "Duas codornas assadas inteiras e douradas, com farofa e vinagrete em potinhos de barro, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-caranguejo-3-un",
+      "name": "Caranguejo 3 un.",
+      "description": "",
+      "photo": {
+       "src": "assets/caranguejo.webp",
+       "alt": "Caranguejos servidos na travessa de barro, com pirão, batata frita e vinagrete",
+       "pos": "65% 55%"
+      },
+      "priceCents": 2990,
+      "variants": []
+     },
+     {
+      "id": "petiscos-pilombeta",
+      "name": "Pilombeta",
+      "description": "Acompanha farofa e vinagrete.",
+      "photo": {
+       "src": "assets/pilombeta.webp",
+       "alt": "Peixinhos pilombeta fritos inteiros e crocantes, com farofa, vinagrete e limão, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 5500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-pescadinha",
+      "name": "Pescadinha",
+      "description": "Acompanha farofa e vinagrete.",
+      "photo": {
+       "src": "assets/pescadinha.webp",
+       "alt": "Pescadinha frita inteira e dourada, com farofa, vinagrete e limão, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 4500,
+      "variants": []
+     },
+     {
+      "id": "petiscos-peixe-frito-em-posta-vermelha",
+      "name": "Peixe Frito em Posta — Vermelha",
+      "description": "Acompanha vinagrete e farofa.",
+      "photo": {
+       "src": "assets/posta-vermelha.webp",
+       "alt": "Postas de vermelha fritas e crocantes, de pele avermelhada, com vinagrete, farofa e limão, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 60%"
+      },
+      "priceCents": 11000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-peixe-frito-em-posta-robalo",
+      "name": "Peixe Frito em Posta — Robalo",
+      "description": "Acompanha vinagrete e farofa.",
+      "photo": {
+       "src": "assets/posta-robalo.webp",
+       "alt": "Postas de robalo fritas e douradas sobre alface, com vinagrete, farofa e limão, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 60%"
+      },
+      "priceCents": 11000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-peixe-frito-em-posta-tilapia-ou-pescada-branca",
+      "name": "Peixe Frito em Posta — Tilápia ou Pescada Branca",
+      "description": "",
+      "photo": {
+       "src": "assets/posta-tilapia-pescada.webp",
+       "alt": "Postas de peixe branco frito, de pele dourada e carne branca, com vinagrete e farofa, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 9000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-camarao-alho-e-oleo-400g",
+      "name": "Camarão Alho e Óleo 400g",
+      "description": "",
+      "photo": {
+       "src": "assets/camarao-alho-oleo.webp",
+       "alt": "Camarão alho e óleo em tigela preta com alface e fatia de limão, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 8000,
+      "variants": []
+     },
+     {
+      "id": "petiscos-camarao-empanado-15-un",
+      "name": "Camarão Empanado 15 un.",
+      "description": "Com molho especial.",
+      "photo": {
+       "src": "assets/camarao-empanado.jpg",
+       "alt": "Bandeja de camarões empanados com molho, caranguejo e coqueiros ao fundo",
+       "pos": "50% 82%"
+      },
+      "priceCents": 10000,
+      "variants": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "drinks",
+  "label": "Coquetéis & Drinks",
+  "title": "Coquetéis & Drinks",
+  "tag": "Gelados",
+  "sub": "Com ou sem álcool, do seu jeito",
+  "img": "assets/caipirinha.webp",
+  "alt": "Caipirinha de limão gelada sobre mesa de madeira com a praia ao fundo",
+  "note": "Drink com gin: acréscimo de R$ 5,00.",
+  "groups": [
+   {
+    "name": "Batidas & coquetéis",
+    "note": "Com ou sem álcool.",
+    "orderPrefix": "",
+    "items": [
+     {
+      "id": "drinks-batidas-coqueteis-espanhola-de-abacaxi",
+      "name": "Espanhola de Abacaxi",
+      "description": "",
+      "photo": {
+       "src": "assets/espanhola-abacaxi.webp",
+       "alt": "Espanhola de abacaxi cremosa com fatia de abacaxi e guarda-chuvinha amarela, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 52%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Com álcool",
+        "priceCents": 2800,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2500,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "drinks-batidas-coqueteis-coquetel-de-morango",
+      "name": "Coquetel de Morango",
+      "description": "",
+      "photo": {
+       "src": "assets/coquetel-morango.webp",
+       "alt": "Coquetel de morango rosa cremoso com calda e canudo de coração roxo, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Com álcool",
+        "priceCents": 3000,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2500,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "drinks-batidas-coqueteis-limonada-suica-de-limao",
+      "name": "Limonada Suíça de Limão",
+      "description": "",
+      "photo": {
+       "src": "assets/limonada-suica-limao.webp",
+       "alt": "Limonada suíça de limão cremosa verde-clara com espuma e rodela de limão na borda do copo alto, limões ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 38%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Com álcool",
+        "priceCents": 2800,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2500,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "drinks-batidas-coqueteis-batida-de-maracuja",
+      "name": "Batida de Maracujá",
+      "description": "",
+      "photo": {
+       "src": "assets/batida-maracuja.webp",
+       "alt": "Batida de maracujá cremosa amarelo-clara com espuma e sementes por cima, maracujá cortado ao lado do copo alto, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 52%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Com álcool",
+        "priceCents": 2800,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2500,
+        "allowsGin": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Drinks & caipirinhas",
+    "note": "Com vodka ou sem álcool.",
+    "orderPrefix": "",
+    "items": [
+     {
+      "id": "drinks-drinks-caipirinhas-lagoa-azul",
+      "name": "Lagoa Azul",
+      "description": "",
+      "photo": {
+       "src": "assets/lagoa-azul.webp",
+       "alt": "Drink Lagoa Azul azul, com fatias de limão e guarda-chuvinha laranja, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Vodka",
+        "priceCents": 2500,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2000,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "drinks-drinks-caipirinhas-caipirinha-de-limao",
+      "name": "Caipirinha de Limão",
+      "description": "",
+      "photo": {
+       "src": "assets/caipirinha-limao.webp",
+       "alt": "Caipirinha de limão verde gelada com fatia de limão e guarda-chuvinha, sobre a areia da praia",
+       "pos": "50% 44%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Vodka",
+        "priceCents": 2500,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2000,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "drinks-drinks-caipirinhas-caipirinha-de-morango",
+      "name": "Caipirinha de Morango",
+      "description": "",
+      "photo": {
+       "src": "assets/caipirinha-morango.webp",
+       "alt": "Caipirinha de morango vermelha gelada, com morango na borda e canudo vermelho, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 52%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Vodka",
+        "priceCents": 2500,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2000,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "drinks-drinks-caipirinhas-caipirinha-de-kiwi",
+      "name": "Caipirinha de Kiwi",
+      "description": "",
+      "photo": {
+       "src": "assets/caipirinha-kiwi.webp",
+       "alt": "Caipirinha de kiwi com fatia de kiwi na borda da taça e guarda-chuvinha verde, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 52%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Vodka",
+        "priceCents": 3000,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2800,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "drinks-drinks-caipirinhas-caipirinha-de-maracuja",
+      "name": "Caipirinha de Maracujá",
+      "description": "",
+      "photo": {
+       "src": "assets/caipirinha-maracuja.webp",
+       "alt": "Caipirinha de maracujá amarela com gelo e sementes, maracujá cortado ao lado do copo, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Vodka",
+        "priceCents": 2500,
+        "allowsGin": true
+       },
+       {
+        "label": "Sem álcool",
+        "priceCents": 2000,
+        "allowsGin": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bebidas",
+  "label": "Bebidas",
+  "title": "Bebidas",
+  "tag": "Bem geladas",
+  "sub": "Cervejas, refrigerantes, destilados, vinhos e ice",
+  "img": "assets/hero-aruana.webp",
+  "alt": "Orla da Praia de Aruana com guarda-sóis coloridos e coqueiros",
+  "note": "",
+  "groups": [
+   {
+    "name": "Cervejas",
+    "note": "",
+    "orderPrefix": "",
+    "items": [
+     {
+      "id": "bebidas-cervejas-heineken-600ml",
+      "name": "Heineken 600ml",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-heineken-600.webp",
+       "alt": "Garrafa de 600ml de Heineken gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1800,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-spaten-600ml",
+      "name": "Spaten 600ml",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-spaten-600.webp",
+       "alt": "Garrafa de 600ml de Spaten gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1500,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-stella-600ml",
+      "name": "Stella 600ml",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-stella-600.webp",
+       "alt": "Garrafa de 600ml de Stella Artois gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1400,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-amstel-600ml",
+      "name": "Amstel 600ml",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-amstel-600.webp",
+       "alt": "Garrafa de 600ml de Amstel Lager gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1300,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-itaipava-600ml",
+      "name": "Itaipava 600ml",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-itaipava-600.webp",
+       "alt": "Garrafa de 600ml de Itaipava gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-heineken-long-neck",
+      "name": "Heineken Long Neck",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-heineken-long-neck.webp",
+       "alt": "Long neck de Heineken gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1100,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-heineken-zero-long-neck",
+      "name": "Heineken Zero Long Neck",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-heineken-zero-long-neck.webp",
+       "alt": "Long neck de Heineken 0.0 zero álcool gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-stella-long-neck",
+      "name": "Stella Long Neck",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-stella-long-neck.webp",
+       "alt": "Long neck de Stella Artois gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-corona-long-neck",
+      "name": "Corona Long Neck",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-corona-long-neck.webp",
+       "alt": "Long neck de Corona Extra gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-corona-long-neck-zero",
+      "name": "Corona Long Neck Zero",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-corona-zero-long-neck.webp",
+       "alt": "Long neck de Corona Cero zero álcool gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-budweiser-zero-lata",
+      "name": "Budweiser Zero Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-budweiser-zero-lata.webp",
+       "alt": "Lata de Budweiser Zero gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 800,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-budweiser-lata",
+      "name": "Budweiser Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-budweiser-lata.webp",
+       "alt": "Lata de Budweiser gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-brahma-zero-lata",
+      "name": "Brahma Zero Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-brahma-zero-lata.webp",
+       "alt": "Lata de Brahma 0,0% zero álcool gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-skol-lata",
+      "name": "Skol Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-skol-lata.webp",
+       "alt": "Lata de Skol gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-cervejas-itaipava-lata",
+      "name": "Itaipava Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-itaipava-lata.webp",
+       "alt": "Lata de Itaipava gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 500,
+      "variants": []
+     }
+    ]
+   },
+   {
+    "name": "Refrigerantes e diversos",
+    "note": "",
+    "orderPrefix": "",
+    "items": [
+     {
+      "id": "bebidas-refrigerantes-e-diversos-coca-cola-lata",
+      "name": "Coca-Cola Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-coca-cola-lata.webp",
+       "alt": "Lata de Coca-Cola gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 800,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-guarana-lata",
+      "name": "Guaraná Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-guarana-lata.webp",
+       "alt": "Lata de Guaraná Antarctica gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-fanta-lata-uva",
+      "name": "Fanta Lata (Uva)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-fanta-uva-lata.webp",
+       "alt": "Lata de Fanta Uva gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-fanta-lata-laranja",
+      "name": "Fanta Lata (Laranja)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-fanta-laranja-lata.webp",
+       "alt": "Lata de Fanta Laranja gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-sprite-lata",
+      "name": "Sprite Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-sprite-lata.webp",
+       "alt": "Lata de Sprite gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-coca-cola-pet-1l",
+      "name": "Coca-Cola PET 1L",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-coca-cola-pet-1l.webp",
+       "alt": "Garrafa PET de 1 litro de Coca-Cola gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-coca-cola-pet-1l-zero",
+      "name": "Coca-Cola PET 1L Zero",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-coca-cola-zero-pet-1l.webp",
+       "alt": "Garrafa PET de 1 litro de Coca-Cola Zero gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-guarana-pet-1l",
+      "name": "Guaraná PET 1L",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-guarana-pet-1l.webp",
+       "alt": "Garrafa PET de 1 litro de Guaraná Antarctica gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1100,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-coca-cola-retornavel-1l",
+      "name": "Coca-Cola Retornável 1L",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-coca-cola-retornavel-1l.webp",
+       "alt": "Garrafa de vidro retornável de 1 litro de Coca-Cola gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-schweppes",
+      "name": "Schweppes",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-schweppes.webp",
+       "alt": "Lata de Schweppes Citrus gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 800,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-h2oh",
+      "name": "H2OH!",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-h2oh.webp",
+       "alt": "Garrafa de H2OH! limão gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 600,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-powerade",
+      "name": "Powerade",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-powerade.webp",
+       "alt": "Garrafa de Powerade azul gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 600,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-suco-kapo",
+      "name": "Suco Kapo",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-suco-kapo.webp",
+       "alt": "Caixinha de suco Del Valle Kapo de laranja gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 400,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-agua-sem-gas",
+      "name": "Água sem Gás",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-agua-sem-gas.webp",
+       "alt": "Garrafa de água mineral Indaiá sem gás gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 400,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-agua-com-gas",
+      "name": "Água com Gás",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-agua-com-gas.webp",
+       "alt": "Garrafa de água mineral Indaiá com gás gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 500,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-monster",
+      "name": "Monster",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-monster.webp",
+       "alt": "Lata de Monster Energy gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1500,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-agua-de-coco-jarra",
+      "name": "Água de Coco (Jarra)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-agua-coco-jarra.webp",
+       "alt": "Jarra de vidro com água de coco e gelo, com coco verde ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "bebidas-refrigerantes-e-diversos-agua-de-coco-unidade",
+      "name": "Água de Coco (Unidade)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-agua-coco-unidade.webp",
+       "alt": "Coco verde gelado com canudo, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 900,
+      "variants": []
+     }
+    ]
+   },
+   {
+    "name": "Destilados",
+    "note": "",
+    "orderPrefix": "",
+    "items": [
+     {
+      "id": "bebidas-destilados-montilla-dose",
+      "name": "Montilla (Dose)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-montilla-dose.webp",
+       "alt": "Garrafa original de rum Montilla Carta Branca sobre mesa de madeira do quiosque, com dose servida ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 1000,
+      "variants": []
+     },
+     {
+      "id": "bebidas-destilados-pitu-dose",
+      "name": "Pitú (Dose)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-pitu-dose.webp",
+       "alt": "Garrafa original de cachaça Pitú sobre mesa de madeira do quiosque, com dose servida e limão ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 400,
+      "variants": []
+     },
+     {
+      "id": "bebidas-destilados-vodka-smirnoff",
+      "name": "Vodka Smirnoff",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-vodka-smirnoff-dose.webp",
+       "alt": "Garrafa original de Vodka Smirnoff sobre mesa de madeira do quiosque, com dose servida ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 800,
+      "variants": []
+     },
+     {
+      "id": "bebidas-destilados-ballantine-s",
+      "name": "Ballantine's",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-ballantines-dose.webp",
+       "alt": "Garrafa original de whisky Ballantine's Finest sobre mesa de madeira do quiosque, com dose servida ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 1800,
+      "variants": []
+     },
+     {
+      "id": "bebidas-destilados-domecq",
+      "name": "Domecq",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-domecq-dose.webp",
+       "alt": "Garrafa original de conhaque Domecq sobre mesa de madeira do quiosque, com dose servida ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 800,
+      "variants": []
+     },
+     {
+      "id": "bebidas-destilados-dreher",
+      "name": "Dreher",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-dreher-dose.webp",
+       "alt": "Garrafa original de conhaque Dreher sobre mesa de madeira do quiosque, com dose servida ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-destilados-red-label-dose",
+      "name": "Red Label (Dose)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-red-label-dose.webp",
+       "alt": "Garrafa original de whisky Johnnie Walker Red Label sobre mesa de madeira do quiosque, com dose servida ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 1500,
+      "variants": []
+     },
+     {
+      "id": "bebidas-destilados-campari",
+      "name": "Campari",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-campari-dose.webp",
+       "alt": "Garrafa original de Campari sobre mesa de madeira do quiosque, com copo servido com gelo e laranja ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 800,
+      "variants": []
+     },
+     {
+      "id": "bebidas-destilados-gin-dose",
+      "name": "Gin (Dose)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-gin-dose.webp",
+       "alt": "Garrafa original de gin Gordon's London Dry sobre mesa de madeira do quiosque, com dose servida e zimbro ao lado e praia desfocada ao fundo",
+       "pos": "50% 50%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     }
+    ]
+   },
+   {
+    "name": "Vinhos e ice",
+    "note": "",
+    "orderPrefix": "",
+    "items": [
+     {
+      "id": "bebidas-vinhos-e-ice-vinho-suave-taca",
+      "name": "Vinho Suave (Taça)",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-vinho-suave-taca.webp",
+       "alt": "Taça de vinho tinto suave, rubi claro e translúcido, com uvas vermelhas ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1000,
+      "variants": []
+     },
+     {
+      "id": "bebidas-vinhos-e-ice-vinho-seco",
+      "name": "Vinho Seco",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-vinho-seco-taca.webp",
+       "alt": "Taça de vinho tinto seco, granada escuro e encorpado, com uvas roxas ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1000,
+      "variants": []
+     },
+     {
+      "id": "bebidas-vinhos-e-ice-pitu-lata",
+      "name": "Pitú Lata",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-pitu-lata.webp",
+       "alt": "Lata de cachaça Pitú gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 700,
+      "variants": []
+     },
+     {
+      "id": "bebidas-vinhos-e-ice-beats",
+      "name": "Beats",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-beats.webp",
+       "alt": "Lata de Beats Senses gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1000,
+      "variants": []
+     },
+     {
+      "id": "bebidas-vinhos-e-ice-cabare-ice",
+      "name": "Cabaré Ice",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-cabare-ice.webp",
+       "alt": "Garrafa long neck de Cabaré Ice gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 1000,
+      "variants": []
+     },
+     {
+      "id": "bebidas-vinhos-e-ice-smirnoff-ice",
+      "name": "Smirnoff Ice",
+      "description": "",
+      "photo": {
+       "src": "assets/bebida-smirnoff-ice.webp",
+       "alt": "Garrafa long neck de Smirnoff Ice gelada sobre mesa de madeira do quiosque, com areia, coqueiros e mar desfocados ao fundo",
+       "pos": "50% 45%"
+      },
+      "priceCents": 900,
+      "variants": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "caldinho",
+  "label": "Caldinho, Pastéis & Porções",
+  "title": "Caldinho, Pastéis & Porções",
+  "tag": "Clássicos da praia",
+  "sub": "Para abrir o apetite ou completar o prato",
+  "img": "assets/caldinho.jpg",
+  "alt": "Caldinho de camarão servido na panela, com limão ao lado",
+  "note": "",
+  "groups": [
+   {
+    "name": "Caldinho",
+    "note": "",
+    "orderPrefix": "Caldinho de ",
+    "items": [
+     {
+      "id": "caldinho-caldinho-camarao",
+      "name": "Camarão",
+      "description": "",
+      "photo": {
+       "src": "assets/caldinho-camarao.webp",
+       "alt": "Caldinho de camarão fumegante em caneca de barro, com camarões por cima e limão ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2500,
+      "variants": []
+     },
+     {
+      "id": "caldinho-caldinho-mariscada",
+      "name": "Mariscada",
+      "description": "",
+      "photo": {
+       "src": "assets/caldinho-mariscada.webp",
+       "alt": "Caldinho de mariscada fumegante em caneca de barro, com camarão, mexilhão e lula por cima e limão ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2500,
+      "variants": []
+     },
+     {
+      "id": "caldinho-caldinho-sururu",
+      "name": "Sururu",
+      "description": "",
+      "photo": {
+       "src": "assets/caldinho-sururu.webp",
+       "alt": "Caldinho de sururu fumegante em caneca de barro, caldo claro de coco com sururus por cima e limão ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2500,
+      "variants": []
+     },
+     {
+      "id": "caldinho-caldinho-carne",
+      "name": "Carne",
+      "description": "",
+      "photo": {
+       "src": "assets/caldinho-carne.webp",
+       "alt": "Caldinho de carne fumegante em caneca de barro, caldo escuro com carne desfiada por cima e limão ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2000,
+      "variants": []
+     },
+     {
+      "id": "caldinho-caldinho-frango",
+      "name": "Frango",
+      "description": "",
+      "photo": {
+       "src": "assets/caldinho-frango.webp",
+       "alt": "Caldinho de frango fumegante em caneca de barro, caldo dourado com frango desfiado por cima e limão ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 1500,
+      "variants": []
+     },
+     {
+      "id": "caldinho-caldinho-mocoto",
+      "name": "Mocotó",
+      "description": "",
+      "photo": {
+       "src": "assets/caldinho-mocoto.webp",
+       "alt": "Caldinho de mocotó fumegante em caneca de barro, caldo encorpado âmbar com pedaços de mocotó e limão ao lado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 1800,
+      "variants": []
+     }
+    ]
+   },
+   {
+    "name": "Pastéis",
+    "note": "",
+    "orderPrefix": "Pastel de ",
+    "items": [
+     {
+      "id": "caldinho-pasteis-frango",
+      "name": "Frango",
+      "description": "",
+      "photo": {
+       "src": "assets/pastel-frango.webp",
+       "alt": "Pastéis fritos dourados, um partido ao meio mostrando recheio de frango desfiado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Sem queijo",
+        "priceCents": 1500,
+        "allowsGin": false
+       },
+       {
+        "label": "Com queijo",
+        "priceCents": 1700,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "caldinho-pasteis-carne",
+      "name": "Carne",
+      "description": "",
+      "photo": {
+       "src": "assets/pastel-carne.webp",
+       "alt": "Pastéis fritos dourados, um partido ao meio mostrando recheio de carne moída, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Sem queijo",
+        "priceCents": 1500,
+        "allowsGin": false
+       },
+       {
+        "label": "Com queijo",
+        "priceCents": 1500,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "caldinho-pasteis-carne-seca",
+      "name": "Carne Seca",
+      "description": "",
+      "photo": {
+       "src": "assets/pastel-carne-seca.webp",
+       "alt": "Pastéis fritos dourados, um partido ao meio mostrando recheio de carne seca desfiada, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": null,
+      "variants": [
+       {
+        "label": "Sem queijo",
+        "priceCents": 1600,
+        "allowsGin": false
+       },
+       {
+        "label": "Com queijo",
+        "priceCents": 1800,
+        "allowsGin": false
+       }
+      ]
+     },
+     {
+      "id": "caldinho-pasteis-queijo",
+      "name": "Queijo",
+      "description": "",
+      "photo": {
+       "src": "assets/pastel-queijo.webp",
+       "alt": "Pastel frito dourado partido ao meio com queijo derretido puxando, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 1500,
+      "variants": []
+     },
+     {
+      "id": "caldinho-pasteis-misto-presunto-e-queijo",
+      "name": "Misto Presunto e Queijo",
+      "description": "",
+      "photo": {
+       "src": "assets/pastel-misto.webp",
+       "alt": "Pastéis fritos dourados, um partido ao meio mostrando presunto e queijo derretido, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "orderPrefix": "Pastel ",
+      "priceCents": 1500,
+      "variants": []
+     },
+     {
+      "id": "caldinho-pasteis-camarao",
+      "name": "Camarão",
+      "description": "",
+      "photo": {
+       "src": "assets/pastel-camarao.webp",
+       "alt": "Pastéis fritos dourados, um partido ao meio mostrando camarões no recheio cremoso, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 1800,
+      "variants": []
+     },
+     {
+      "id": "caldinho-pasteis-catado-de-caranguejo",
+      "name": "Catado de Caranguejo",
+      "description": "",
+      "photo": {
+       "src": "assets/pastel-caranguejo.webp",
+       "alt": "Pastéis fritos dourados, um partido ao meio mostrando recheio de catado de caranguejo, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2000,
+      "variants": []
+     }
+    ],
+    "banner": {
+     "src": "assets/pastel.jpeg",
+     "alt": "Pastel frito dourado partido ao meio, com queijo derretendo"
+    }
+   },
+   {
+    "name": "Porções",
+    "note": "",
+    "orderPrefix": "Porção de ",
+    "items": [
+     {
+      "id": "caldinho-porcoes-arroz",
+      "name": "Arroz",
+      "description": "",
+      "photo": {
+       "src": "assets/porcao-arroz.webp",
+       "alt": "Tigela de barro com arroz branco soltinho, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 800,
+      "variants": []
+     },
+     {
+      "id": "caldinho-porcoes-feijao-tropeiro",
+      "name": "Feijão Tropeiro",
+      "description": "",
+      "photo": {
+       "src": "assets/porcao-feijao-tropeiro.webp",
+       "alt": "Tigela de barro com feijão tropeiro, farinha, couve, torresmo e ovo, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 1200,
+      "variants": []
+     },
+     {
+      "id": "caldinho-porcoes-feijao-caldo",
+      "name": "Feijão Caldo",
+      "description": "",
+      "photo": {
+       "src": "assets/porcao-feijao-caldo.webp",
+       "alt": "Tigela de barro com feijão carioca em caldo encorpado, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 1000,
+      "variants": []
+     },
+     {
+      "id": "caldinho-porcoes-farofa-amanteigada",
+      "name": "Farofa Amanteigada",
+      "description": "",
+      "photo": {
+       "src": "assets/porcao-farofa.webp",
+       "alt": "Tigela de barro com farofa amanteigada dourada e soltinha, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 600,
+      "variants": []
+     },
+     {
+      "id": "caldinho-porcoes-vinagrete",
+      "name": "Vinagrete",
+      "description": "",
+      "photo": {
+       "src": "assets/porcao-vinagrete.webp",
+       "alt": "Tigela com vinagrete de tomate, cebola, pimentão e cheiro-verde picados, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 800,
+      "variants": []
+     },
+     {
+      "id": "caldinho-porcoes-pirao-de-peixe",
+      "name": "Pirão de Peixe",
+      "description": "",
+      "photo": {
+       "src": "assets/porcao-pirao.webp",
+       "alt": "Tigela de barro com pirão de peixe amarelo e cremoso, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 1500,
+      "variants": []
+     },
+     {
+      "id": "caldinho-porcoes-vatapa",
+      "name": "Vatapá",
+      "description": "",
+      "photo": {
+       "src": "assets/porcao-vatapa.webp",
+       "alt": "Tigela de barro com vatapá cremoso amarelo-alaranjado e camarões secos por cima, em mesa de madeira com a praia ao fundo",
+       "pos": "50% 55%"
+      },
+      "priceCents": 2000,
+      "variants": []
+     }
+    ]
+   }
+  ]
+ }
+];
+
+const catalog = new MenuCatalog(MENU_DATA.map(data => new Category(data)));
+const cart = new Cart();
+
+/* ============================ VIEW ============================ */
+/* Funções puras de HTML: recebem dados, devolvem texto. Não leem
+   variáveis globais de estado nem registram listeners. */
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function highlightHtml(text, normalizedQuery) {
+  if (!normalizedQuery) return escapeHtml(text);
+  const idx = Text.normalize(text).indexOf(normalizedQuery);
+  if (idx < 0) return escapeHtml(text);
+  return escapeHtml(text.slice(0, idx))
+    + "<mark>" + escapeHtml(text.slice(idx, idx + normalizedQuery.length)) + "</mark>"
+    + escapeHtml(text.slice(idx + normalizedQuery.length));
+}
+
+class MenuView {
+  static chipsHtml(categories, totalItems) {
+    let html = "<button type='button' class='chip' data-cat='todos' aria-pressed='true'>Tudo<span class='n'>"
+      + totalItems + "</span></button>";
+    for (const category of categories) {
+      html += "<button type='button' class='chip' data-cat='" + category.id
+        + "' aria-pressed='false'>" + escapeHtml(category.label)
+        + "<span class='n'>" + category.itemCount + "</span></button>";
+    }
+    return html;
+  }
+  static priceHtml(item) {
+    if (!item.hasVariants) return escapeHtml(Money.format(item.priceCents));
+    return item.variants.map((variant, i) =>
+      "<span class='" + (i ? "alt" : "") + "'><small>" + escapeHtml(variant.label)
+      + "</small>" + escapeHtml(Money.format(variant.priceCents)) + "</span>").join("");
+  }
+  static itemHtml(item, query) {
+    const photo = item.photo;
+    return "<button type='button' class='item" + (photo ? " has-photo" : "")
+      + "' data-item-id='" + item.id + "' aria-label='Ver detalhes de " + escapeHtml(item.name) + "'>"
+      + (photo ? "<img class='thumb' src='" + photo.src + "' alt='" + escapeHtml(photo.alt)
+          + "' loading='lazy' style='object-position:" + photo.pos + "'>" : "")
+      + "<span class='info'><span class='name'>" + highlightHtml(item.name, query) + "</span>"
+      + (item.description ? "<span class='desc'>" + highlightHtml(item.description, query) + "</span>" : "")
+      + "</span><span class='price'>" + MenuView.priceHtml(item) + "</span>"
+      + "<span class='chev' aria-hidden='true'>›</span></button>";
+  }
+  static groupHtml(group, items, query) {
+    let html = "<div class='group'>";
+    if (group.name) html += "<h3>" + escapeHtml(group.name) + "</h3>";
+    if (group.banner) {
+      html += "<img src='" + group.banner.src + "' alt='" + escapeHtml(group.banner.alt)
+        + "' loading='lazy' style='width:100%;height:170px;object-fit:cover;border-radius:20px;margin:8px 0 14px;box-shadow:var(--shadow)'>";
+    }
+    if (group.note) html += "<p class='gnote'>" + escapeHtml(group.note) + "</p>";
+    html += "<div class='items'>"
+      + items.map(item => MenuView.itemHtml(item, query)).join("") + "</div></div>";
+    return html;
+  }
+  static categoryHtml(category, groups, query) {
+    return "<section class='menu' id='sec-" + category.id + "'>"
+      + "<div class='sec-head'><img src='" + category.img + "' alt='" + escapeHtml(category.alt) + "' loading='lazy'>"
+      + "<div class='txt'><span class='tag'>" + escapeHtml(category.tag) + "</span><h2>"
+      + escapeHtml(category.title) + "</h2><p>" + escapeHtml(category.sub) + "</p></div></div>"
+      + groups.map(({ group, items }) => MenuView.groupHtml(group, items, query)).join("")
+      + (category.note
+          ? "<div class='note'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 11v5M12 8h.01'/></svg><span>"
+            + escapeHtml(category.note) + "</span></div>"
+          : "")
+      + "</section>";
+  }
+  static menuHtml(filterResult) {
+    return filterResult.visible
+      .map(({ category, groups }) => MenuView.categoryHtml(category, groups, filterResult.query))
+      .join("");
+  }
+}
+
+class DetailView {
+  static variantsHtml(item) {
+    return item.variants.map((variant, i) =>
+      "<label class='variant-option'><input type='radio' name='detailVariant' value='" + i + "'"
+      + " aria-label='" + escapeHtml(variant.label) + ", " + escapeHtml(Money.format(variant.priceCents)) + "'"
+      + (i === 0 ? " checked" : "") + "><span class='vlabel'>" + escapeHtml(variant.label) + "</span>"
+      + "<span class='vprice'>" + escapeHtml(Money.format(variant.priceCents)) + "</span></label>"
+    ).join("");
+  }
+}
+
+class CartView {
+  static lineHtml(line) {
+    const meta = [...line.extrasLabel, Money.format(line.unitCents) + " cada"];
+    const thumb = line.photo
+      ? "<img class='thumb' src='" + line.photo.src + "' alt='' style='object-position:" + line.photo.pos + "'>"
+      : "<span class='thumb-fallback' aria-hidden='true'>" + escapeHtml(line.name.charAt(0)) + "</span>";
+    return "<div class='cart-line'>" + thumb
+      + "<div class='cart-line-info'>"
+      + "<p class='cart-line-name'>" + escapeHtml(line.name) + "</p>"
+      + "<p class='cart-line-meta'>" + escapeHtml(meta.join(" · ")) + "</p>"
+      + (line.observation ? "<p class='cart-line-obs'>Obs: " + escapeHtml(line.observation) + "</p>" : "")
+      + "<div class='cart-line-actions'>"
+      + "<div class='qty-ctrl small' role='group' aria-label='Quantidade de " + escapeHtml(line.name) + "'>"
+      + "<button type='button' data-action='minus' data-line-id='" + line.id
+      + "' aria-label='Diminuir quantidade de " + escapeHtml(line.name) + "'>−</button>"
+      + "<output aria-label='Quantidade'>" + line.quantity + "</output>"
+      + "<button type='button' data-action='plus' data-line-id='" + line.id + "'"
+      + (line.quantity >= CONFIG.maxQuantity ? " disabled" : "")
+      + " aria-label='Aumentar quantidade de " + escapeHtml(line.name) + "'>+</button>"
+      + "</div>"
+      + "<button type='button' class='cart-remove' data-action='remove' data-line-id='" + line.id
+      + "' aria-label='Remover " + escapeHtml(line.name) + " do pedido'>Remover</button>"
+      + "</div></div>"
+      + "<div class='cart-line-sub'>" + Money.format(line.subtotalCents) + "</div>"
+      + "</div>";
+  }
+  static linesHtml(cartModel) { return cartModel.lines.map(CartView.lineHtml).join(""); }
+  static fabLabel(cartModel) {
+    return "Ver pedido · " + cartModel.count
+      + (cartModel.count === 1 ? " item" : " itens")
+      + " · " + Money.format(cartModel.totalCents);
+  }
+}
+
+/* ========================== CONTROLLER ========================== */
+/* Único bloco que conhece o DOM: lê os elementos, registra os
+   listeners (com delegação) e aplica Model -> View na tela. */
+
+const els = {};
+["menu", "chips", "q", "clearQ", "resultCount", "empty",
+ "detail", "detailBack", "detailImg", "detailFallback", "detailMeta",
+ "detailName", "detailPrice", "detailDesc", "detailVariants", "variantGroup",
+ "ginRow", "ginCheck", "ginHint", "ginPrice", "qtyMinus", "qtyPlus", "qtyValue",
+ "orderObs", "addBtn", "orderTotal",
+ "cartFab", "cartFabLabel", "cart", "cartBack", "cartClear", "cartLines",
+ "cartEmpty", "cartSummary", "cartTotal", "cartObs", "cartOrderbar",
+ "cartOrderBtn", "cartOrderTotal", "toast", "resetAll"
+].forEach(id => { els[id] = document.getElementById(id); });
+
+const uiState = { categoryId: "todos", query: "" };
+let selection = null;      /* OrderSelection da tela de detalhe */
+let detailTrigger = null;  /* botão que abriu o detalhe (foco volta a ele) */
+let toastTimer = null;
+
+/* Links fixos de WhatsApp (hero, rodapé) leem a constante única. */
+function applyWhatsappLinks() {
+  document.querySelectorAll("[data-whatsapp-link]").forEach(link => {
+    link.href = CONFIG.whatsappUrl;
+  });
+  els.ginPrice.textContent = "+ " + Money.format(CONFIG.ginExtraCents);
+  els.ginCheck.setAttribute("aria-label",
+    "Com gin, acréscimo de " + Money.format(CONFIG.ginExtraCents));
+}
+
+/* --- Cardápio: chips, busca e lista --- */
+function renderChips() {
+  els.chips.innerHTML = MenuView.chipsHtml(catalog.categories, catalog.totalItems);
+}
+function markActiveChip() {
+  els.chips.querySelectorAll(".chip").forEach(chip =>
+    chip.setAttribute("aria-pressed",
+      chip.getAttribute("data-cat") === uiState.categoryId ? "true" : "false"));
+}
+function renderMenu() {
+  const result = catalog.filter(uiState.categoryId, uiState.query);
+  els.menu.innerHTML = MenuView.menuHtml(result);
+  els.empty.classList.toggle("show", result.visibleTotal === 0);
+  if (result.query) {
+    els.resultCount.textContent = result.visibleTotal === 1
+      ? "1 item encontrado para “" + uiState.query.trim() + "”."
+      : result.visibleTotal + " itens encontrados para “" + uiState.query.trim() + "”.";
+    els.resultCount.classList.add("show");
+  } else {
+    els.resultCount.classList.remove("show");
+  }
+  els.clearQ.classList.toggle("show", !!uiState.query);
+}
+function selectCategory(categoryId) {
+  uiState.categoryId = categoryId;
+  markActiveChip();
+  renderMenu();
+  if (categoryId !== "todos") {
+    const target = document.getElementById("sec-" + categoryId);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function resetMenu() {
+  els.q.value = "";
+  uiState.query = "";
+  uiState.categoryId = "todos";
+  markActiveChip();
+  renderMenu();
+}
+
+/* --- Telas sobrepostas (detalhe e sacolinha) --- */
+function setBackgroundInert(on) {
+  document.querySelectorAll("header.hero, .toolbar, main, #empty, footer, .fab")
+    .forEach(el => { if ("inert" in el) el.inert = on; });
+}
+function openOverlay(el, focusEl) {
+  el.hidden = false;
+  el.scrollTop = 0;
+  document.body.classList.add("detail-open");
+  setBackgroundInert(true);
+  requestAnimationFrame(() => el.classList.add("open"));
+  focusEl.focus();
+}
+function closeOverlay(el) {
+  el.classList.remove("open");
+  el.hidden = true;
+  document.body.classList.remove("detail-open");
+  setBackgroundInert(false);
+}
+
+/* --- Detalhe do item --- */
+function fillDetail(item) {
+  if (item.photo) {
+    els.detailImg.src = item.photo.src;
+    els.detailImg.alt = item.photo.alt;
+    els.detailImg.style.objectPosition = item.photo.pos;
+    els.detailImg.hidden = false;
+    els.detailFallback.hidden = true;
+  } else {
+    els.detailImg.hidden = true;
+    els.detailImg.removeAttribute("src");
+    els.detailImg.alt = "";
+    els.detailFallback.textContent = item.name;
+    els.detailFallback.hidden = false;
+  }
+  els.detailMeta.textContent = item.metaLabel;
+  els.detailName.textContent = item.name;
+  els.detailDesc.textContent = item.description;
+  els.detailDesc.hidden = !item.description;
+  els.detailVariants.innerHTML = item.hasVariants ? DetailView.variantsHtml(item) : "";
+  els.variantGroup.hidden = !item.hasVariants;
+  els.ginRow.hidden = !item.offersGin;
+}
+function refreshSelection() {
+  if (!selection) return;
+  const ginBlocked = selection.item.offersGin && !selection.ginAllowed;
+  els.ginCheck.checked = selection.withGin;
+  els.ginCheck.disabled = ginBlocked;
+  els.ginRow.classList.toggle("is-disabled", ginBlocked);
+  els.ginHint.hidden = !ginBlocked;
+  els.detailPrice.textContent = Money.format(selection.unitCents);
+  els.detailPrice.hidden = false;
+  els.qtyValue.textContent = selection.quantity;
+  els.qtyMinus.disabled = selection.quantity <= 1;
+  els.qtyPlus.disabled = selection.quantity >= CONFIG.maxQuantity;
+  els.orderTotal.textContent = Money.format(selection.totalCents);
+}
+function openDetail(itemId, trigger) {
+  const item = catalog.findItem(itemId);
+  if (!item) return;
+  detailTrigger = trigger || null;
+  selection = new OrderSelection(item);
+  els.orderObs.value = "";
+  fillDetail(item);
+  refreshSelection();
+  openOverlay(els.detail, els.detailBack);
+}
+function closeDetail() {
+  if (els.detail.hidden) return;
+  closeOverlay(els.detail);
+  if (detailTrigger && document.contains(detailTrigger)) detailTrigger.focus();
+  detailTrigger = null;
+  selection = null;
+}
+
+/* --- Sacolinha --- */
+function refreshCartFab() {
+  if (cart.isEmpty) { els.cartFab.hidden = true; return; }
+  const label = CartView.fabLabel(cart);
+  els.cartFabLabel.textContent = label;
+  els.cartFab.setAttribute("aria-label", label);
+  els.cartFab.hidden = false;
+}
+function refreshCartOrderLink() {
+  els.cartTotal.textContent = Money.format(cart.totalCents);
+  els.cartOrderTotal.textContent = Money.format(cart.totalCents);
+  els.cartOrderBtn.href = WhatsAppMessage.orderUrl(cart, els.cartObs.value);
+}
+function renderCart() {
+  els.cartEmpty.hidden = !cart.isEmpty;
+  els.cartSummary.hidden = cart.isEmpty;
+  els.cartOrderbar.hidden = cart.isEmpty;
+  els.cartClear.hidden = cart.isEmpty;
+  els.cartLines.innerHTML = CartView.linesHtml(cart);
+  refreshCartOrderLink();
+}
+function openCart() {
+  renderCart();
+  openOverlay(els.cart, els.cartBack);
+}
+function closeCart() {
+  if (els.cart.hidden) return;
+  closeOverlay(els.cart);
+  refreshCartFab();
+  if (!els.cartFab.hidden) els.cartFab.focus();
+}
+function showToast(message) {
+  els.toast.textContent = message;
+  els.toast.hidden = false;
+  els.toast.classList.remove("show");
+  void els.toast.offsetWidth;
+  els.toast.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    els.toast.hidden = true;
+    els.toast.classList.remove("show");
+  }, 2600);
+}
+function addSelectionToCart() {
+  if (!selection) return;
+  const addedQuantity = selection.quantity;
+  const addedName = selection.item.orderName;
+  cart.add({
+    item: selection.item,
+    variant: selection.variant,
+    withGin: selection.withGin,
+    observation: Text.cleanObservation(els.orderObs.value),
+    quantity: selection.quantity
+  });
+  closeDetail();
+  refreshCartFab();
+  showToast("Adicionado ao pedido · " + addedQuantity + "x " + addedName);
+}
+function handleCartAction(action, lineId) {
+  if (action === "plus") cart.changeQuantity(lineId, +1);
+  else if (action === "minus") cart.changeQuantity(lineId, -1);
+  else if (action === "remove") cart.remove(lineId);
+  else return;
+  renderCart();
+  refreshCartFab();
+  const buttons = [...els.cartLines.querySelectorAll("[data-action]")];
+  const same = buttons.find(b => b.dataset.action === action
+    && Number(b.dataset.lineId) === lineId && !b.disabled);
+  const fallback = buttons.find(b => b.dataset.action === "minus");
+  (same || fallback || els.cartBack).focus();
+}
+
+/* --- Listeners (delegação onde a lista é re-renderizada) --- */
+els.chips.addEventListener("click", e => {
+  const chip = e.target.closest ? e.target.closest(".chip") : null;
+  if (chip) selectCategory(chip.getAttribute("data-cat"));
+});
+els.menu.addEventListener("click", e => {
+  const btn = e.target.closest ? e.target.closest(".item") : null;
+  if (btn) openDetail(btn.getAttribute("data-item-id"), btn);
+});
+els.q.addEventListener("input", () => { uiState.query = els.q.value; renderMenu(); });
+els.clearQ.addEventListener("click", () => {
+  els.q.value = ""; uiState.query = ""; renderMenu(); els.q.focus();
+});
+els.resetAll.addEventListener("click", resetMenu);
+
+els.detailBack.addEventListener("click", closeDetail);
+els.detailVariants.addEventListener("change", e => {
+  if (e.target.name === "detailVariant" && selection) {
+    selection.selectVariant(Number(e.target.value));
+    refreshSelection();
+  }
+});
+els.ginCheck.addEventListener("change", () => {
+  if (!selection) return;
+  selection.setGin(els.ginCheck.checked);
+  refreshSelection();
+});
+els.qtyMinus.addEventListener("click", () => {
+  if (selection) { selection.changeQuantity(-1); refreshSelection(); }
+});
+els.qtyPlus.addEventListener("click", () => {
+  if (selection) { selection.changeQuantity(+1); refreshSelection(); }
+});
+els.addBtn.addEventListener("click", addSelectionToCart);
+
+els.cartFab.addEventListener("click", openCart);
+els.cartBack.addEventListener("click", closeCart);
+els.cartClear.addEventListener("click", () => {
+  cart.clear();
+  els.cartObs.value = "";
+  renderCart();
+  refreshCartFab();
+  els.cartBack.focus();
+});
+els.cartObs.addEventListener("input", refreshCartOrderLink);
+els.cartLines.addEventListener("click", e => {
+  const btn = e.target.closest ? e.target.closest("[data-action]") : null;
+  if (btn) handleCartAction(btn.getAttribute("data-action"), Number(btn.getAttribute("data-line-id")));
+});
+
+document.addEventListener("keydown", e => {
+  const overlay = !els.detail.hidden ? els.detail : (!els.cart.hidden ? els.cart : null);
+  if (!overlay) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    if (overlay === els.detail) closeDetail(); else closeCart();
+    return;
+  }
+  if (e.key !== "Tab") return;
+  const focusables = [...overlay.querySelectorAll(
+    "button:not([disabled]), a[href], input:not([disabled]), textarea")]
+    .filter(el => !(el.type === "radio" && !el.checked)
+      && !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+/* --- Início --- */
+applyWhatsappLinks();
+renderChips();
+renderMenu();
+refreshCartFab();
+</script>
+</body>
+</html>
