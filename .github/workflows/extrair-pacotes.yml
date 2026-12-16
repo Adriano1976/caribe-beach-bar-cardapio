@@ -1,0 +1,23 @@
+name: Extrair pacotes do projeto
+on:
+  push:
+    paths:
+      - 'pacotes/**'
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair zips para as pastas do projeto
+        run: |
+          for z in pacotes/*.zip; do unzip -o "$z" -d .; done
+          rm -rf pacotes
+      - name: Commitar pastas extraidas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Salva todas as pastas do projeto (assets, fonte, fotos-originais, docs)" || echo "nada para commitar"
+          git push
