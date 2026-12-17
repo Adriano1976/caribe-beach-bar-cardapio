@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-12-17T13:01:17Z",
+  "project_root": "D:/Projetos/caribe-beach-bar-cardapio",
+  "languages": [
+    {
+      "name": "HTML",
+      "extensions": [
+        ".html"
+      ],
+      "file_count": 2
+    },
+    {
+      "name": "JavaScript (inline em HTML)",
+      "extensions": [],
+      "file_count": 2,
+      "note": "2551 linhas por arquivo, dentro de <script>"
+    },
+    {
+      "name": "CSS (inline em HTML)",
+      "extensions": [],
+      "file_count": 2,
+      "note": "227 linhas por arquivo, dentro de <style>"
+    },
+    {
+      "name": "Markdown",
+      "extensions": [
+        ".md"
+      ],
+      "file_count": 3
+    },
+    {
+      "name": "JSON",
+      "extensions": [
+        ".json"
+      ],
+      "file_count": 2
+    },
+    {
+      "name": "YAML",
+      "extensions": [
+        ".yml"
+      ],
+      "file_count": 1
+    },
+    {
+      "name": "TOML",
+      "extensions": [
+        ".toml"
+      ],
+      "file_count": 1
+    }
+  ],
+  "primary_language": "HTML",
+  "language_notes": "Toda a aplicação (HTML, CSS, JavaScript e dados) vive em dois arquivos HTML: index.html (artefato publicado, imagens base64) e fonte/index.html (fonte de autoria, imagens em assets/). Não há arquivos .js ou .css separados.",
+  "frameworks": [],
+  "framework_notes": "Aplicação vanilla (HTML/CSS/JS), sem framework, bundler ou gerenciador de pacotes. Fontes externas via Google Fonts (Baloo 2 e Nunito Sans).",
+  "package_manager": null,
+  "entry_points": [
+    {
+      "path": "index.html",
+      "type": "app_entry",
+      "description": "Artefato publicado: aplicação single-file com 134 imagens embutidas em base64, favicon embutido e metadados Open Graph. Publicado na raiz pela Netlify."
+    },
+    {
+      "path": "fonte/index.html",
+      "type": "source_entry",
+      "description": "Fonte de autoria com CSS, JS e dados idênticos ao artefato raiz; imagens e favicon referenciados por caminho em assets/."
+    }
+  ],
+  "config_files": [
+    "netlify.toml",
+    ".gitignore",
+    ".github/workflows/extrair-pacotes.yml"
+  ],
+  "ci_cd": [
+    ".github/workflows/extrair-pacotes.yml"
+  ],
+  "docker": null,
+  "database_hints": [],
+  "database_notes": "Sem banco de dados. O catálogo (6 categorias, 13 grupos, 124 itens) está embutido em const MENU_DATA no HTML. A sacolinha existe apenas em memória (class Cart).",
+  "test_framework": null,
+  "test_file_count": 0,
+  "test_notes": "Nenhum teste automatizado. O README traz um caso de referência manual (Moqueca de Peixe + suco de acerola + 2 Sprite Lata = R$ 169,00).",
+  "modules": [
+    "catalogo",
+    "busca-filtros",
+    "detalhe-item",
+    "sacolinha",
+    "pedido-whatsapp",
+    "identidade-contato",
+    "acessibilidade-navegacao",
+    "empacotamento-publicacao"
+  ],
+  "catalog": {
+    "categories": 6,
+    "groups": 13,
+    "items": 124,
+    "variants": 44,
+    "photos": 124
+  },
+  "assets": {
+    "assets_dir_files": 133,
+    "assets_dir_breakdown": {
+      "webp": 127,
+      "jpg": 4,
+      "jpeg": 1,
+      "png": 1
+    },
+    "fotos_originais_files": 58,
+    "root_images": [
+      "favicon-logo.png",
+      "og-cover.jpg"
+    ]
+  },
+  "external_services": [
+    {
+      "name": "Google Fonts",
+      "url": "https://fonts.googleapis.com",
+      "purpose": "Fontes Baloo 2 e Nunito Sans",
+      "type": "cdn"
+    },
+    {
+      "name": "WhatsApp",
+      "url": "https://wa.me/+5579998497510",
+      "purpose": "Envio do pedido formatado",
+      "type": "deep_link"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/caribeachbar",
+      "purpose": "Link social no hero e no rodapé",
+      "type": "external_link"
+    },
+    {
+      "name": "Netlify",
+      "url": "https://caribe-beach-bar-cardapio.netlify.app/",
+      "purpose": "Hospedagem estática e URL de Open Graph",
+      "type": "hosting"
+    }
+  ],
+  "architecture_notes": "O HTML declara três camadas: MODEL (L404-L623: CONFIG, Money, Variant, MenuItem, MenuGroup, Category, MenuCatalog, CartLine, Cart, WhatsAppMessage, OrderSelection, Text), VIEW (L2531-L2651: escapeHtml, highlightHtml, MenuView, DetailView, CartView) e CONTROLLER (L2653-L2944: els, uiState, handlers, overlays, listeners e bootstrap).",
+  "packaging_notes": "index.html raiz e fonte/index.html são equivalentes após normalizar os src de imagem e remover as 10 linhas de Open Graph presentes só na raiz. No artefato raiz, imagens, favicon e ícone são data URIs base64 (134 ocorrências de data:image/).",
+  "total_files": 202,
+  "excluded_paths": [
+    ".git",
+    ".agents",
+    ".reversa",
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    "__pycache__",
+    ".cache"
+  ],
+  "organization_suggestion": {
+    "granularity": "feature",
+    "rationale": "Aplicação de página única, sem roteamento, sem pastas de domínio e sem specs BDD; a divisão natural é pelas funcionalidades do cardápio.",
+    "signals": [
+      {
+        "type": "no_clear_signal",
+        "evidence": [
+          "index.html",
+          "fonte/index.html"
+        ]
+      }
+    ],
+    "features": [
+      "catalogo",
+      "busca-filtros",
+      "detalhe-item",
+      "sacolinha",
+      "pedido-whatsapp",
+      "identidade-contato",
+      "acessibilidade-navegacao",
+      "empacotamento-publicacao"
+    ]
+  }
+}

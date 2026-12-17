@@ -1,0 +1,1316 @@
+{
+  "generated_at": "2026-12-17T16:10:58Z",
+  "modules": [
+    {
+      "name": "catalogo",
+      "path": "index.html",
+      "line_ranges": [
+        "index.html:402-623",
+        "index.html:627-2526",
+        "index.html:2531-2606"
+      ],
+      "purpose": "Modelar e renderizar o catálogo (categoria, grupo, item, variante), formatar preços e manter a fonte única de itens.",
+      "primary_files": [
+        "index.html",
+        "fonte/index.html"
+      ],
+      "functions": [
+        {
+          "name": "Money.format",
+          "file": "index.html",
+          "params": [
+            "cents: number"
+          ],
+          "returns": "string",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuItem.unitPriceCents",
+          "file": "index.html",
+          "params": [
+            "variant: Variant|null",
+            "withGin: boolean"
+          ],
+          "returns": "number (centavos)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuItem.matches",
+          "file": "index.html",
+          "params": [
+            "normalizedQuery: string"
+          ],
+          "returns": "boolean",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuCatalog.findItem",
+          "file": "index.html",
+          "params": [
+            "id: string"
+          ],
+          "returns": "MenuItem|null",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuCatalog.filter",
+          "file": "index.html",
+          "params": [
+            "categoryId: string",
+            "rawQuery: string"
+          ],
+          "returns": "{visible, visibleTotal, query}",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuView.chipsHtml",
+          "file": "index.html",
+          "params": [
+            "categories: Category[]",
+            "totalItems: number"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuView.priceHtml",
+          "file": "index.html",
+          "params": [
+            "item: MenuItem"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuView.itemHtml",
+          "file": "index.html",
+          "params": [
+            "item: MenuItem",
+            "query: string"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuView.groupHtml",
+          "file": "index.html",
+          "params": [
+            "group: MenuGroup",
+            "items: MenuItem[]",
+            "query: string"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuView.categoryHtml",
+          "file": "index.html",
+          "params": [
+            "category: Category",
+            "groups: object[]",
+            "query: string"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuView.menuHtml",
+          "file": "index.html",
+          "params": [
+            "filterResult: object"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Category",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "tag",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "sub",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "img",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "alt",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "note",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "groups",
+              "type": "MenuGroup[]",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuGroup",
+          "fields": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "note",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "orderPrefix",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "banner",
+              "type": "{src, alt}|null",
+              "required": false
+            },
+            {
+              "name": "items",
+              "type": "MenuItem[]",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuItem",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "photo",
+              "type": "{src, alt, pos}|null",
+              "required": false
+            },
+            {
+              "name": "priceCents",
+              "type": "number|null",
+              "required": true
+            },
+            {
+              "name": "variants",
+              "type": "Variant[]",
+              "required": false
+            },
+            {
+              "name": "orderPrefix",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "categoryTitle",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "groupName",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Variant",
+          "fields": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "priceCents",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "allowsGin",
+              "type": "boolean",
+              "required": false
+            }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Item com variantes tem priceCents null; item sem variantes tem preço próprio.",
+          "location": "index.html:433-456",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Preço unitário = preço da variante (ou do item) + CONFIG.ginExtraCents quando withGin.",
+          "location": "index.html:453-456",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Nome de pedido = orderPrefix + name; prefixo do item sobrepõe o do grupo.",
+          "location": "index.html:441,447",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Busca textual considera nome, descrição, nome do grupo e título da categoria, sem variante ou id.",
+          "location": "index.html:457-462",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "A renderização da lista só mostra categorias/grupos com itens visíveis.",
+          "location": "index.html:503-517",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Preço exibido: um valor para item sem variantes; um bloco por variante quando há variantes.",
+          "location": "index.html:2560-2565",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Catálogo atual: 6 categorias, 13 grupos, 124 itens, 44 variantes, 124 fotos; faixa de preço 400–16000 centavos.",
+          "location": "index.html:627-2526",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Não há validação em runtime de ids, preços ou integridade dos dados.",
+          "location": "index.html:433-444",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [],
+      "algorithms": [
+        "formatacao-moeda",
+        "preco-unitario-com-gin",
+        "normalizacao-de-busca",
+        "filtro-por-categoria-e-texto",
+        "renderizacao-da-arvore-de-catalogo"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "busca-filtros",
+      "path": "index.html",
+      "line_ranges": [
+        "index.html:457-518",
+        "index.html:2535-2606",
+        "index.html:2668-2721",
+        "index.html:2871-2883"
+      ],
+      "purpose": "Busca sem acento, filtro por categoria, chips, contagem de resultados, destaque do termo e estado vazio.",
+      "primary_files": [
+        "index.html",
+        "fonte/index.html"
+      ],
+      "functions": [
+        {
+          "name": "Text.normalize",
+          "file": "index.html",
+          "params": [
+            "s: string"
+          ],
+          "returns": "string",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuItem.matches",
+          "file": "index.html",
+          "params": [
+            "normalizedQuery: string"
+          ],
+          "returns": "boolean",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "MenuCatalog.filter",
+          "file": "index.html",
+          "params": [
+            "categoryId: string",
+            "rawQuery: string"
+          ],
+          "returns": "{visible, visibleTotal, query}",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "escapeHtml",
+          "file": "index.html",
+          "params": [
+            "s: any"
+          ],
+          "returns": "string",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "highlightHtml",
+          "file": "index.html",
+          "params": [
+            "text: string",
+            "normalizedQuery: string"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "renderChips",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "markActiveChip",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "renderMenu",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "selectCategory",
+          "file": "index.html",
+          "params": [
+            "categoryId: string"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "resetMenu",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [],
+      "business_rules": [
+        {
+          "description": "Busca é case-insensitive e ignora acentos (NFD + remoção de diacríticos).",
+          "location": "index.html:618-621",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Filtro por categoria aceita 'todos' ou id exato; categoria e busca são cumulativas.",
+          "location": "index.html:503-515",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Grupos/categorias sem itens visíveis são omitidos; visibleTotal alimenta contagem e estado vazio.",
+          "location": "index.html:503-517",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Chips exibem contagem total da categoria, não a contagem filtrada.",
+          "location": "index.html:2550-2558",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Contagem de resultados usa singular/plural e o texto original digitado (trim).",
+          "location": "index.html:2696-2700",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "highlightHtml marca apenas a primeira ocorrência do termo normalizado no nome/descrição.",
+          "location": "index.html:2540-2547",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Estado vazio aparece quando visibleTotal === 0; resetAll chama resetMenu.",
+          "location": "index.html:2695,2883,2715-2721",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [
+        "catalogo"
+      ],
+      "algorithms": [
+        "normalizacao-sem-acento",
+        "destaque-primeira-ocorrencia",
+        "filtro-cumulativo-categoria-e-texto"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "detalhe-item",
+      "path": "index.html",
+      "line_ranges": [
+        "index.html:597-616",
+        "index.html:2608-2617",
+        "index.html:2744-2796",
+        "index.html:2885-2903"
+      ],
+      "purpose": "Tela de detalhe do item, escolha de variante e gin, quantidade, observação, preço do item e adição à sacolinha.",
+      "primary_files": [
+        "index.html",
+        "fonte/index.html"
+      ],
+      "functions": [
+        {
+          "name": "OrderSelection.selectVariant",
+          "file": "index.html",
+          "params": [
+            "index: number"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "OrderSelection.setGin",
+          "file": "index.html",
+          "params": [
+            "on: boolean"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "OrderSelection.changeQuantity",
+          "file": "index.html",
+          "params": [
+            "delta: number"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "DetailView.variantsHtml",
+          "file": "index.html",
+          "params": [
+            "item: MenuItem"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "fillDetail",
+          "file": "index.html",
+          "params": [
+            "item: MenuItem"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "refreshSelection",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "openDetail",
+          "file": "index.html",
+          "params": [
+            "itemId: string",
+            "trigger: Element"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "closeDetail",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "addSelectionToCart",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Text.cleanObservation",
+          "file": "index.html",
+          "params": [
+            "s: string"
+          ],
+          "returns": "string",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "OrderSelection",
+          "fields": [
+            {
+              "name": "item",
+              "type": "MenuItem",
+              "required": true
+            },
+            {
+              "name": "variantIndex",
+              "type": "number (default 0)",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number (default 1, 1..99)",
+              "required": true
+            },
+            {
+              "name": "withGin",
+              "type": "boolean (default false)",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Seleção inicial: primeira variante, quantidade 1, sem gin.",
+          "location": "index.html:597-603",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Gin só é permitido quando a variante selecionada tem allowsGin; trocar para variante sem gin desliga a opção.",
+          "location": "index.html:604-610",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Quantidade é limitada entre 1 e 99 (CONFIG.maxQuantity).",
+          "location": "index.html:611-613,409",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Preço do item = unitCents da variante (ou do item) + gin extra; total = unitCents × quantidade.",
+          "location": "index.html:614-615,453-456",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Observação do item é limpa (espaços colapsados/trim) ao adicionar; textarea limita 200 caracteres.",
+          "location": "index.html:2849,622,347",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Detalhe oculta descrição vazia, grupo de variantes quando não há variantes e linha de gin quando o item não oferece.",
+          "location": "index.html:2744-2765",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Adicionar fecha o detalhe, atualiza o FAB e mostra toast; o foco volta ao botão que abriu o detalhe.",
+          "location": "index.html:2841-2855,2790-2796",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [
+        "catalogo",
+        "sacolinha",
+        "acessibilidade-navegacao"
+      ],
+      "algorithms": [
+        "calculo-preco-da-selecao",
+        "clamp-de-quantidade",
+        "bloqueio-de-gin-por-variante",
+        "renderizacao-condicional-do-detalhe"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "sacolinha",
+      "path": "index.html",
+      "line_ranges": [
+        "index.html:521-571",
+        "index.html:2619-2651",
+        "index.html:2799-2868",
+        "index.html:2905-2918"
+      ],
+      "purpose": "Carrinho em memória: linhas mescladas por chave, quantidades, subtotais, total, FAB, estado vazio e toast.",
+      "primary_files": [
+        "index.html",
+        "fonte/index.html"
+      ],
+      "functions": [
+        {
+          "name": "Cart.add",
+          "file": "index.html",
+          "params": [
+            "selection: {item, variant, withGin, observation, quantity}"
+          ],
+          "returns": "CartLine",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Cart.findLine",
+          "file": "index.html",
+          "params": [
+            "id: number"
+          ],
+          "returns": "CartLine|null",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Cart.changeQuantity",
+          "file": "index.html",
+          "params": [
+            "id: number",
+            "delta: number"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Cart.remove",
+          "file": "index.html",
+          "params": [
+            "id: number"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Cart.clear",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "CartView.lineHtml",
+          "file": "index.html",
+          "params": [
+            "line: CartLine"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "CartView.linesHtml",
+          "file": "index.html",
+          "params": [
+            "cart: Cart"
+          ],
+          "returns": "string (HTML)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "CartView.fabLabel",
+          "file": "index.html",
+          "params": [
+            "cart: Cart"
+          ],
+          "returns": "string",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "refreshCartFab",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "refreshCartOrderLink",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "renderCart",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "openCart",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "closeCart",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "handleCartAction",
+          "file": "index.html",
+          "params": [
+            "action: 'plus'|'minus'|'remove'",
+            "lineId: number"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "showToast",
+          "file": "index.html",
+          "params": [
+            "message: string"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "Cart",
+          "fields": [
+            {
+              "name": "lines",
+              "type": "CartLine[]",
+              "required": true
+            },
+            {
+              "name": "nextLineId",
+              "type": "number (start 1)",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "CartLine",
+          "fields": [
+            {
+              "name": "id",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "itemId",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "name",
+              "type": "string (orderName)",
+              "required": true
+            },
+            {
+              "name": "variantLabel",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "withGin",
+              "type": "boolean",
+              "required": true
+            },
+            {
+              "name": "observation",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "unitCents",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number (1..99)",
+              "required": true
+            },
+            {
+              "name": "photo",
+              "type": "{src, alt, pos}|null",
+              "required": false
+            }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "Chave de mesclagem = itemId|variantLabel|withGin|observation; mesma chave soma quantidades.",
+          "location": "index.html:533-535,551-560",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Quantidade por linha é limitada a 99; quantidade <= 0 remove a linha.",
+          "location": "index.html:555,563-568",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "count = soma das quantidades; totalCents = soma dos subtotais; isEmpty = lines.length === 0.",
+          "location": "index.html:548-550",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Sacolinha é somente em memória; não há storage ou envio de rede.",
+          "location": "index.html:546-571",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "clear() limpa linhas e observação geral, mas não reinicia nextLineId.",
+          "location": "index.html:570,2907-2913",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "FAB fica oculto quando vazia e exibe contagem/total quando há itens.",
+          "location": "index.html:2799-2805",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Ações de linha tentam restaurar o foco no mesmo botão de ação; fallback para '−' ou Voltar.",
+          "location": "index.html:2863-2867",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [
+        "catalogo",
+        "pedido-whatsapp",
+        "acessibilidade-navegacao"
+      ],
+      "algorithms": [
+        "mesclagem-de-linhas-por-chave",
+        "agregacao-de-total-e-contagem",
+        "clamp-de-quantidade",
+        "restauracao-de-foco"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "pedido-whatsapp",
+      "path": "index.html",
+      "line_ranges": [
+        "index.html:574-594",
+        "index.html:2674-2681",
+        "index.html:2806-2810",
+        "index.html:2914"
+      ],
+      "purpose": "Formatar o pedido como texto e montar o deep link do WhatsApp; aplicar os links fixos de WhatsApp/gin.",
+      "primary_files": [
+        "index.html",
+        "fonte/index.html"
+      ],
+      "functions": [
+        {
+          "name": "WhatsAppMessage.format",
+          "file": "index.html",
+          "params": [
+            "cart: Cart",
+            "generalObservation: string"
+          ],
+          "returns": "string",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "WhatsAppMessage.orderUrl",
+          "file": "index.html",
+          "params": [
+            "cart: Cart",
+            "generalObservation: string"
+          ],
+          "returns": "string (URL)",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "applyWhatsappLinks",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "refreshCartOrderLink",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "Text.cleanObservation",
+          "file": "index.html",
+          "params": [
+            "s: string"
+          ],
+          "returns": "string",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [],
+      "business_rules": [
+        {
+          "description": "Mensagem: cabeçalho 'Olá! Quero pedir pelo cardápio online:', linhas 'Nx <orderName> (<extras>) — R$ <subtotal>', observações por linha, total e observação geral opcional.",
+          "location": "index.html:575-588",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "URL = CONFIG.whatsappUrl + '?text=' + encodeURIComponent(mensagem).",
+          "location": "index.html:590-593",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Links fixos de hero/rodapé usam CONFIG.whatsappUrl sem texto; só o botão da sacolinha leva o pedido.",
+          "location": "index.html:264,296,2674-2677,2806-2809",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "applyWhatsappLinks roda apenas no bootstrap; alterações posteriores de CONFIG não atualizam os links até recarregar.",
+          "location": "index.html:2674-2681,2940",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Preço exibido do gin é derivado de CONFIG.ginExtraCents; a nota da categoria drinks repete 'R$ 5,00' fixo no dado.",
+          "location": "index.html:2678-2680,1374",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Sem backend/API do WhatsApp; envio depende do deep link e do app do WhatsApp.",
+          "location": "index.html:590-593",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [
+        "sacolinha",
+        "identidade-contato"
+      ],
+      "algorithms": [
+        "formatacao-de-mensagem-de-pedido",
+        "construcao-de-url-deep-link"
+      ],
+      "complexity": "low"
+    },
+    {
+      "name": "identidade-contato",
+      "path": "index.html",
+      "line_ranges": [
+        "index.html:9-32",
+        "index.html:254-302",
+        "index.html:406-410",
+        "index.html:2674-2681"
+      ],
+      "purpose": "Identidade da casa: marca, localização, textos do hero/rodapé, contatos, Instagram, fontes e paleta de cores.",
+      "primary_files": [
+        "index.html",
+        "fonte/index.html"
+      ],
+      "functions": [
+        {
+          "name": "applyWhatsappLinks",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "CONFIG (constante congelada)",
+          "file": "index.html",
+          "params": [
+            "whatsappUrl",
+            "ginExtraCents",
+            "maxQuantity"
+          ],
+          "returns": "objeto congelado",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [
+        {
+          "name": "ConfiguracaoDaCasa",
+          "fields": [
+            {
+              "name": "whatsappUrl",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "ginExtraCents",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "maxQuantity",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        {
+          "description": "WhatsApp é centralizado em CONFIG e consumido por hero, rodapé e sacolinha.",
+          "location": "index.html:406-410,2674-2677,590-593",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Instagram (@caribeachbar) está duplicado em dois links fixos no HTML, fora de CONFIG.",
+          "location": "index.html:265,297",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Textos de marca/localização/versículo/crédito são estáticos; não há horário, telefone fixo, endereço completo ou biografia.",
+          "location": "index.html:254-302",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Tema claro/escuro por prefers-color-scheme; tokens CSS e fontes Google (Baloo 2/Nunito Sans).",
+          "location": "index.html:21-32",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Open Graph/Twitter e favicon embutido existem apenas no index.html raiz; o fonte usa assets/favicon.png.",
+          "location": "index.html:7-20",
+          "confidence": "confirmed"
+        }
+      ],
+      "dependencies": [],
+      "algorithms": [],
+      "complexity": "low"
+    },
+    {
+      "name": "acessibilidade-navegacao",
+      "path": "index.html",
+      "line_ranges": [
+        "index.html:2724-2741",
+        "index.html:2920-2937",
+        "index.html:239-251"
+      ],
+      "purpose": "Diálogos em tela cheia, fundo inerte, gestão e armadilha de foco, teclado, ARIA, toast e preferências de tema/movimento.",
+      "primary_files": [
+        "index.html",
+        "fonte/index.html"
+      ],
+      "functions": [
+        {
+          "name": "setBackgroundInert",
+          "file": "index.html",
+          "params": [
+            "on: boolean"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "openOverlay",
+          "file": "index.html",
+          "params": [
+            "el: HTMLElement",
+            "focusEl: HTMLElement"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "closeOverlay",
+          "file": "index.html",
+          "params": [
+            "el: HTMLElement"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "closeDetail",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "closeCart",
+          "file": "index.html",
+          "params": [],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "showToast",
+          "file": "index.html",
+          "params": [
+            "message: string"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        },
+        {
+          "name": "listener global de keydown (anônimo)",
+          "file": "index.html",
+          "params": [
+            "event: KeyboardEvent"
+          ],
+          "returns": "void",
+          "confidence": "confirmed"
+        }
+      ],
+      "entities": [],
+      "business_rules": [
+        {
+          "description": "Ao abrir overlay, o fundo (header.hero, .toolbar, main, #empty, footer, .fab) recebe inert quando suportado.",
+          "location": "index.html:2724-2727,2728-2735",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Foco vai ao botão Voltar ao abrir; ao fechar detalhe volta ao trigger e ao fechar sacolinha volta ao FAB se visível.",
+          "location": "index.html:2788,2793,2827",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Escape fecha o overlay ativo (detalhe tem prioridade).",
+          "location": "index.html:2920-2927",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Tab/Shift+Tab circulam entre os focáveis visíveis do overlay.",
+          "location": "index.html:2928-2936",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "body.detail-open aplica overflow:hidden (bloqueio de scroll de fundo).",
+          "location": "index.html:134,2731,2739",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "prefers-reduced-motion desliga animações, transições e scroll suave; prefers-color-scheme alterna tema.",
+          "location": "index.html:30-32,251,239",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Toast usa role=status/aria-live=polite e dura 2600 ms; botões e diálogos têm rótulos ARIA.",
+          "location": "index.html:279,309,341,361,390,2829-2840",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Não há auditoria/teste com leitores de tela no repositório.",
+          "location": "repositório",
+          "confidence": "inferred"
+        }
+      ],
+      "dependencies": [
+        "detalhe-item",
+        "sacolinha",
+        "busca-filtros"
+      ],
+      "algorithms": [
+        "armadilha-de-foco",
+        "restauracao-de-foco",
+        "inertizacao-do-fundo"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "empacotamento-publicacao",
+      "path": ".",
+      "line_ranges": [
+        "index.html:1-20",
+        "fonte/index.html:1-20",
+        "netlify.toml:1-17",
+        ".github/workflows/extrair-pacotes.yml:1-23"
+      ],
+      "purpose": "Relação entre fonte de autoria e artefato publicado, publicação Netlify, cache e extração de pacotes no CI.",
+      "primary_files": [
+        "index.html",
+        "fonte/index.html",
+        "netlify.toml",
+        ".github/workflows/extrair-pacotes.yml",
+        "README.md"
+      ],
+      "functions": [],
+      "entities": [],
+      "business_rules": [
+        {
+          "description": "index.html raiz é o artefato publicado e embute todas as imagens/favicon (134 data:image/).",
+          "location": "index.html:7,257,627-2526",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "fonte/index.html é a cópia de autoria com 133 referências a assets/; CSS, JS e MENU_DATA idênticos à raiz.",
+          "location": "fonte/index.html",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Open Graph e favicon embutido existem apenas no index.html raiz.",
+          "location": "index.html:7-20",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Netlify publica a raiz sem build (publish='.', command='').",
+          "location": "netlify.toml:3-5",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Cache de /assets/* por 7 dias e revalidação de /index.html.",
+          "location": "netlify.toml:9-17",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Workflow dispara em push de pacotes/**, descompacta zips na raiz, remove pacotes/, commita e faz push.",
+          "location": ".github/workflows/extrair-pacotes.yml:1-23",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "Não há script de build versionado para gerar o artefato raiz a partir do fonte.",
+          "location": "netlify.toml:4-5",
+          "confidence": "confirmed"
+        },
+        {
+          "description": "publish='.' tende a expor fonte/, fotos-originais/ e docs/ na hospedagem.",
+          "location": "netlify.toml:3-4",
+          "confidence": "inferred"
+        }
+      ],
+      "dependencies": [
+        "catalogo",
+        "busca-filtros",
+        "detalhe-item",
+        "sacolinha",
+        "pedido-whatsapp",
+        "identidade-contato",
+        "acessibilidade-navegacao"
+      ],
+      "algorithms": [],
+      "complexity": "low",
+      "notes": "Lacuna principal: processo de empacotamento base64 não versionado; fluxo pacotes/ sem documentação de autoria."
+    }
+  ]
+}
